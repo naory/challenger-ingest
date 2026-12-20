@@ -1,0 +1,55 @@
+/* Value tab. */
+.value-state { padding: 28px 20px; }
+.value-state .state-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+.value-state .reason { margin: 6px 0 0; font-size: 12px; color: var(--text-3); overflow-wrap: anywhere; }
+
+/* 375 px: the five headline stats on two rows (Paid, Traded, x402 | XRP price, Coverage × 2). */
+@media (max-width: 480px) {
+  .stats.value-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .value-stats .stat { padding: 8px; }
+  .value-stats .stat .k { font-size: 11px; }
+  .value-stats .stat .v { font-size: 17px; }
+  .value-stats .stat .v.sm { font-size: 12px; }
+  .value-stats .vstat .sub { font-size: 11px; }
+  .value-stats .cov { grid-column: span 2; }
+  /* The readout stays in view under the sticky heartbeat (its measured height is --hb-h, set by Heartbeat) while the charts scroll. */
+  .value-charts-readout { position: sticky; top: var(--hb-h, 72px); z-index: 5; background: var(--surface-2); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); min-height: 96px; }
+}
+
+/* Charts: one full-width column at every width, so the four share one time axis. */
+.value-charts { display: grid; grid-template-columns: minmax(0, 1fr); }
+.value-charts .plot svg { width: 100%; }
+.value-key { margin: 0 0 8px; }
+.value-charts-readout { margin: 0 0 12px; }
+.value-charts .legend .warn { color: var(--amber); }
+.vchart .chart-title .unit { font-weight: 400; color: var(--text-3); }
+/* Colours from tokens.css; the hatch pattern takes the chart's colour through currentColor. */
+.vchart-paid, .vchart-traded { color: var(--violet); }
+.vchart-x402 { color: var(--cyan); }
+.vchart .vbar { fill: currentColor; fill-opacity: 0.7; }
+.vchart .sw-bar { fill: currentColor; fill-opacity: 0.7; }
+.vchart .typical, .vchart .sw-line { stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vchart-paid .solo, .vchart-traded .solo { fill: var(--text); }
+.vchart .price { stroke: var(--cyan); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vchart-price .solo { fill: var(--cyan); }
+
+/* Token tables: two side by side when there is room, one column on phones; each scrolls sideways. */
+.value-tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 12px; align-items: start; }
+.value-tokens .tok-note { margin: -4px 0 8px; font-size: 12px; color: var(--text-3); }
+.tok-scroll { overflow-x: auto; }
+.value-tokens .num { white-space: nowrap; }
+.tok-pair .sep { color: var(--text-3); }
+.tok-name { background: none; border: 0; padding: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  text-decoration: underline dotted var(--text-3); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.tok-name:hover, .tok-name[aria-expanded='true'] { color: var(--cyan); }
+.tok-name:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+/* Fixed to the viewport (placed by TokenName) so the scrolling table does not clip it. */
+.tok-pop.itip-pop { position: fixed; top: 0; left: 0; width: min(340px, calc(100vw - 16px)); }
+.tok-pop dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+.tok-pop dt { color: var(--text-3); font-size: 12px; }
+.tok-pop dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: var(--text); min-width: 0; }
+.tok-pop .tok-val { overflow-wrap: anywhere; min-width: 0; font-size: 12px; }
+.tok-pop p { margin-top: 8px; }
+.tok-copy { background: none; border: 1px solid var(--hairline); border-radius: 4px; padding: 0 6px; color: var(--text-2); font-size: 11px; cursor: copy; }
+.tok-copy:hover { color: var(--text); }
+@media (pointer: coarse) { .tok-name, .tok-copy { min-height: 44px; } }

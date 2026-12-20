@@ -1,0 +1,41 @@
+[Unit]
+Description=challenger light node (XRPL mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=xrpl
+WorkingDirectory=/var/lib/challenger-light
+StateDirectory=challenger-light
+# The light node keeps its identity under $HOME; give it its own, apart from challenger-ingest's.
+Environment=HOME=/var/lib/challenger-light
+ExecStart=/usr/local/bin/challenger-light --no-tui --network mainnet --rpc 127.0.0.1:5005
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Sandboxing. The service can write only to its state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

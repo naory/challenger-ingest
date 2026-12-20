@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = ["crates/challenger-ingest", "crates/ingest-log", "crates/ingest-fetch", "crates/ingest-process", "crates/ingest-backfill", "crates/ingest-dash", "crates/ingest-batch", "crates/ingest-value", "crates/ingest-route", "crates/ingest-events"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/naory/challenger-ingest"
+publish = false
+
+[workspace.dependencies]
+ingest-log = { path = "crates/ingest-log" }
+ingest-process = { path = "crates/ingest-process" }
+ingest-fetch = { path = "crates/ingest-fetch" }
+ingest-backfill = { path = "crates/ingest-backfill" }
+ingest-dash = { path = "crates/ingest-dash" }
+ingest-batch = { path = "crates/ingest-batch" }
+ingest-value = { path = "crates/ingest-value" }
+ingest-route = { path = "crates/ingest-route" }
+ingest-events = { path = "crates/ingest-events" }
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+log = "0.4"
+env_logger = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+# zstd for finished log segments; builds the bundled C library, as rusqlite does.
+zstd = { version = "0.13", default-features = false }
+# Free disk space, checked before compressing.
+fs4 = "0.13"
+ctrlc = { version = "3", features = ["termination"] }
+thiserror = "1"
+# Plain HTTP to the local light node only, so no TLS stack.
+ureq = { version = "2.10", default-features = false, features = ["json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+# The same binary codec the light node uses. Pinned to a commit of upstream main.
+xrpl-codec = { git = "https://github.com/LJ-XRPL/challenger", rev = "8087981f1622d3bbf16c6fb14968bf61883aeb6a" }
+xrpl-crypto = { git = "https://github.com/LJ-XRPL/challenger", rev = "8087981f1622d3bbf16c6fb14968bf61883aeb6a" }
+xrpl-shamap = { git = "https://github.com/LJ-XRPL/challenger", rev = "8087981f1622d3bbf16c6fb14968bf61883aeb6a" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+tokio-stream = { version = "0.1", features = ["sync", "time"] }
+tower-http = { version = "0.6", features = ["compression-gzip", "timeout", "set-header"] }
+rust-embed = { version = "8", features = ["mime-guess"] }

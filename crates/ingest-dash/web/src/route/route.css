@@ -1,0 +1,22 @@
+/* Swaps tab. Tables, notes and states reuse the Batch and Value tabs' rules. */
+.mix-bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+.mix-bar > span { flex-basis: 0; min-width: 2px; }
+.mix-key { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--text-2); }
+.mix-key li { display: inline-flex; align-items: center; gap: 6px; }
+
+.mix-kinds { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hairline); font-size: 13px; }
+.mix-kinds h3 { margin: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.mix-kinds ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mix-kinds li { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.mix-kinds .kind { color: var(--text); }
+.mix-kinds .what { color: var(--text-3); }
+
+.mix-note { margin: 10px 0 0; font-size: 12px; color: var(--text-3); }
+
+.table-note { margin: -4px 8px 12px; font-size: 12px; color: var(--text-3); }
+
+@media (max-width: 480px) {
+  .stats.route-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .route-stats .stat { padding: 8px; }
+  .route-stats .stat .v { font-size: 19px; }
+}

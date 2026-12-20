@@ -1,0 +1,40 @@
+[Unit]
+Description=challenger-ingest (fetch, process, dashboard)
+Requires=challenger-light.service
+After=challenger-light.service
+
+[Service]
+User=xrpl
+WorkingDirectory=/var/lib/challenger-ingest
+StateDirectory=challenger-ingest
+# --compress-log and --keep-days keep disk use down; see the README's "What to expect".
+ExecStart=/usr/local/bin/challenger-ingest run --rpc http://127.0.0.1:5005 --listen 127.0.0.1:8080 --compress-log --keep-days 3
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Sandboxing. The service can write only to its state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

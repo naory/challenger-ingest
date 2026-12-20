@@ -1,0 +1,32 @@
+.shell { max-width: 1200px; margin: 0 auto; padding: 16px 20px 48px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--hairline); margin-bottom: 16px; }
+.tabs { display: flex; gap: 4px; }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; min-height: 44px;
+  color: var(--text-2); cursor: pointer; }
+.tab[aria-selected='true'] { color: var(--text); border-bottom-color: var(--verified); }
+.seg { display: inline-flex; border: 1px solid var(--control-border); border-radius: 8px; overflow: hidden; }
+.seg button { background: transparent; border: 0; padding: 6px 12px; min-height: 44px; min-width: 44px; color: var(--text-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--control-border); }
+.seg button[aria-pressed='true'] { background: var(--surface-2); color: var(--text); }
+.placeholder { color: var(--text-3); }
+
+.bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after {
+  animation: none !important; transition: none !important; }
+
+@media (max-width: 480px) {
+  .shell { padding: 8px 12px 32px; }
+  /* compact sticky heartbeat: number, age, LIVE chip only */
+  .hb { gap: 4px; padding: 6px 0; }
+  .hb-brand, .hb-avg, .hb-src { display: none; }
+  .hb-ledger { font-size: 18px; }
+  /* single column */
+  main, .stats { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .bar { flex-wrap: wrap; }
+  /* six tabs fit down to 320px */
+  .tabs { flex: 1 0 100%; gap: 0; justify-content: space-between; }
+  .tab { padding: 10px 4px; }
+}
+@media (max-width: 419px) { .hb-side, .strip { display: none; } }
+.panel { min-width: 0; }

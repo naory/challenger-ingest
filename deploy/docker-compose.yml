@@ -1,0 +1,47 @@
+# The light node and the ingest process, as two containers.
+# Put a TLS reverse proxy in front of 127.0.0.1:8080 before exposing the dashboard.
+# Outbound traffic: the light node dials XRPL peers, fetches the signed UNL hourly, and (on
+# mainnet, unless started with --no-leaderboard) sends a 60 s uptime heartbeat that carries the
+# node's id and callsign.
+# `--backfill-every` (not enabled here) also makes ingest contact `--source`, a public
+# full-history server. Without it, ingest itself makes no outbound requests.
+services:
+  light:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: light
+    command: ["--no-tui", "--network", "mainnet", "--rpc", "127.0.0.1:5005"]
+    # The dashboard. It is published here because ingest shares this container's network.
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+    stop_grace_period: 20s
+    volumes:
+      # node identity lives in $HOME/.challenger-light, not /data
+      - light-identity:/home/xrpl/.challenger-light
+
+  ingest:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: ingest
+    # The light node answers only requests addressed to its own machine (others get a 403), so
+    # ingest has to reach it on 127.0.0.1.
+    network_mode: "service:light"
+    command: ["run", "--rpc", "http://127.0.0.1:5005", "--listen", "0.0.0.0:8080", "--compress-log", "--keep-days", "3"]
+    volumes:
+      - ingest-data:/data
+    restart: unless-stopped
+    stop_grace_period: 20s
+    # ingest lives in light's network, which is replaced when light's container is. `restart: true`
+    # restarts ingest when Compose restarts or recreates light. See deploy/README.md for the case
+    # it does not cover.
+    depends_on:
+      light:
+        condition: service_started
+        restart: true
+
+volumes:
+  light-identity:
+  ingest-data:

@@ -1,0 +1,29 @@
+[package]
+name = "ingest-backfill"
+description = "Fills gaps in the ingest database from a full-history rippled, verified by hash chain against ledgers the light node verified."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+ingest-log.workspace = true
+ingest-process.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+env_logger.workspace = true
+hex.workspace = true
+log.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The source is a remote HTTPS server, unlike the fetcher's local node.
+ureq = { workspace = true, features = ["tls"] }
+xrpl-codec.workspace = true
+xrpl-crypto.workspace = true
+xrpl-shamap.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

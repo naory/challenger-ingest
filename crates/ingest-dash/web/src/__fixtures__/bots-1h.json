@@ -1,0 +1,146 @@
+{
+    "arbitrage": {
+        "accounts": 30,
+        "fee_drops": 28646873,
+        "gross_drops": 195459093,
+        "profitable": 1009,
+        "top": [
+            {
+                "account": "rwG5huGCbXUGsB3NXJQ4A8tdny4rax5iEa",
+                "fee_drops": 5095933,
+                "gross_drops": 168375056,
+                "trips": 18
+            },
+            {
+                "account": "rf7AdXD8VeegdTnG1kbyFdCdTKBzfJ8bca",
+                "fee_drops": 159720,
+                "gross_drops": 9119954,
+                "trips": 10
+            },
+            {
+                "account": "rMSsCqAALX9KrpA6oyNQffoBm2NwE1c34D",
+                "fee_drops": 1644590,
+                "gross_drops": 5790435,
+                "trips": 6
+            },
+            {
+                "account": "rKQgcdjhx2wP2gnBbao5nBwU1uKw4uym47",
+                "fee_drops": 2326889,
+                "gross_drops": 6362144,
+                "trips": 20
+            },
+            {
+                "account": "rEadonLy9ebswPaCWEor6erwMEsPBfrswZ",
+                "fee_drops": 99240,
+                "gross_drops": 316165,
+                "trips": 396
+            },
+            {
+                "account": "rUEBra9LVApn9DiERNPd3fEA6pX6LuKaAG",
+                "fee_drops": 62934,
+                "gross_drops": 274652,
+                "trips": 2
+            },
+            {
+                "account": "rDBJQKyFqrQktd8fvMxRsjUqEcdbW4mCvL",
+                "fee_drops": 36940,
+                "gross_drops": 243266,
+                "trips": 24
+            },
+            {
+                "account": "rNBHzaCoZ236D2cCEpzATuFSbQLgL89ApB",
+                "fee_drops": 650960,
+                "gross_drops": 832707,
+                "trips": 39
+            },
+            {
+                "account": "raVAqUT8oMUz7rnwWL9VMzPANnG9JkpqUH",
+                "fee_drops": 56886,
+                "gross_drops": 206159,
+                "trips": 3
+            },
+            {
+                "account": "rwHYcCMx6uvyfmWy1FdJJk6WJUHzv6DGSv",
+                "fee_drops": 7400,
+                "gross_drops": 137092,
+                "trips": 24
+            }
+        ],
+        "trips": 1009
+    },
+    "coverage": {
+        "expected_ledgers": 923,
+        "first_ledger": 109096789,
+        "lag_ledgers": 0,
+        "last_ledger": 109097711,
+        "ledgers_in_window": 923
+    },
+    "group_totals": {
+        "accounts": 915,
+        "groups": 3
+    },
+    "groups": [
+        {
+            "accounts": 450,
+            "batches": 3885,
+            "bursts": 26,
+            "example": "rQpKNUAPFi92Sg2qkFGEwM5sAd8Csy9eek",
+            "failed": 13070,
+            "fee_drops": 535878,
+            "own_share": 1.0,
+            "sends_for": null,
+            "succeeded": 20
+        },
+        {
+            "accounts": 235,
+            "batches": 3948,
+            "bursts": 29,
+            "example": "raA3As3f9ATUvQLsAzRiK4Da4adTeYmxuT",
+            "failed": 6508,
+            "fee_drops": 380109,
+            "own_share": 0.0,
+            "sends_for": {
+                "account": "rEDyHdwFQcioSVrPMR32x2PBcMJof6ZUMy",
+                "share": 1.0
+            },
+            "succeeded": 9
+        },
+        {
+            "accounts": 230,
+            "batches": 1031,
+            "bursts": 6,
+            "example": "r2sra5AWSR58EN791C6ukY9YKpKpSGUEE",
+            "failed": 1380,
+            "fee_drops": 122160,
+            "own_share": 1.0,
+            "sends_for": null,
+            "succeeded": 0
+        }
+    ],
+    "running": true,
+    "who": {
+        "arbitrage": {
+            "accounts": 30,
+            "failed": 6,
+            "succeeded": 2601
+        },
+        "frequent": {
+            "accounts": 14,
+            "failed": 1,
+            "succeeded": 615
+        },
+        "groups": {
+            "accounts": 915,
+            "failed": 20958,
+            "succeeded": 29
+        },
+        "others": {
+            "accounts": 425,
+            "failed": 384,
+            "succeeded": 327
+        }
+    },
+    "window": "1h",
+    "window_end": 1797695520,
+    "window_start": 1797691920
+}

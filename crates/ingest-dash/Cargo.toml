@@ -1,0 +1,36 @@
+[package]
+name = "ingest-dash"
+description = "Live dashboard server over the ingest-process SQLite database."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+env_logger.workspace = true
+log.workspace = true
+rusqlite.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tower-http.workspace = true
+ingest-batch.workspace = true
+ingest-route.workspace = true
+ingest-events.workspace = true
+ingest-value.workspace = true
+
+[dev-dependencies]
+http-body-util = "0.1"
+# `trace` lets a test act between the queries of one snapshot build.
+rusqlite = { workspace = true, features = ["trace"] }
+tempfile.workspace = true
+tower = { version = "0.5", features = ["util"] }
+ureq.workspace = true
+ingest-process.workspace = true

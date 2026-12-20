@@ -1,0 +1,22 @@
+[package]
+name = "ingest-value"
+description = "Measures value moved (payments delivered and exchange/AMM fills) per logged ledger."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+ingest-log.workspace = true
+ingest-process.workspace = true
+hex.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+log.workspace = true
+rusqlite.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

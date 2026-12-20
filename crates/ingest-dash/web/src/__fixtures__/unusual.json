@@ -1,0 +1,187 @@
+{
+    "counts": {
+        "new_group": 2,
+        "price_drop": 14,
+        "withdrawal": 12
+    },
+    "events": [
+        {
+            "account": "rpYNm4xpK4Jse6BDEKmmkptbdaANNhHVwr",
+            "after": [
+                {
+                    "change": null,
+                    "secs": 3600,
+                    "state": "pending",
+                    "xrp": null
+                },
+                {
+                    "change": null,
+                    "secs": 86400,
+                    "state": "pending",
+                    "xrp": null
+                },
+                {
+                    "change": null,
+                    "secs": 604800,
+                    "state": "pending",
+                    "xrp": null
+                }
+            ],
+            "amm": "rn5vs1Q5pzwbpzFhK85sVsuXpieNitVCQg",
+            "close_time": 1797700541,
+            "detail": {
+                "fall": 0.1676857164753336,
+                "max_fall": 0.1676857164753336,
+                "price": 277.4722334360095,
+                "xrp": 13149667242.0
+            },
+            "hash": "85E3CD32C78AB2587CFC41F6DB94A8999866601362AA371EF69FD71ED22F3FB0",
+            "id": 28,
+            "kind": "price_drop",
+            "seq": 109099020,
+            "token": {
+                "currency": "504947454F4E5300000000000000000000000000",
+                "issuer": "rfQVVT7X5FynwK87EczgP2T8RQXmQcQSf",
+                "label": "PIGEONS"
+            }
+        },
+        {
+            "account": "r41gR9qqjpeVgJeDc6Mw61nmQiSrKcCgoX",
+            "after": [],
+            "amm": null,
+            "close_time": 1797637580,
+            "detail": {
+                "accounts": 14,
+                "failed": 96,
+                "new": 8
+            },
+            "hash": null,
+            "id": 26,
+            "kind": "new_group",
+            "seq": 109082688,
+            "token": {
+                "currency": "4078656E61787270000000000000000000000000",
+                "issuer": "rEXmyJroyyqFaEzWTmfNUgFoV7RvHRXmVi",
+                "label": "@xenaxrp"
+            }
+        },
+        {
+            "account": "rPRaSdbVN6NYSAjGFXrt9odCX3HNdojxbe",
+            "after": [
+                {
+                    "change": null,
+                    "secs": 3600,
+                    "state": "unknown",
+                    "xrp": null
+                },
+                {
+                    "change": null,
+                    "secs": 86400,
+                    "state": "unknown",
+                    "xrp": null
+                },
+                {
+                    "change": null,
+                    "secs": 604800,
+                    "state": "pending",
+                    "xrp": null
+                }
+            ],
+            "amm": "rBmHSGyBw8vqJpqBVA6b9zJobTYz4ry1dF",
+            "close_time": 1797512660,
+            "detail": {
+                "deposit_seq": 109050422,
+                "deposit_time": 1797512642,
+                "earlier": 1,
+                "label": "brief",
+                "price": null,
+                "xrp_after": 91483016.0,
+                "xrp_before": 2249867995.0
+            },
+            "hash": "EC6B8DD7DB9CB9B51EC8F121221E426AB21E1B62DA9F6D27B75781CF992F1C1C",
+            "id": 19,
+            "kind": "withdrawal",
+            "seq": 109050425,
+            "token": null
+        }
+    ],
+    "outcomes": [
+        {
+            "after": [
+                {
+                    "emptied": 0,
+                    "known": 11,
+                    "median": 0.007313797727208193,
+                    "secs": 3600
+                },
+                {
+                    "emptied": 0,
+                    "known": 11,
+                    "median": 0.005406617035117911,
+                    "secs": 86400
+                },
+                {
+                    "emptied": 0,
+                    "known": 0,
+                    "median": null,
+                    "secs": 604800
+                }
+            ],
+            "group": "price_drop"
+        },
+        {
+            "after": [
+                {
+                    "emptied": 0,
+                    "known": 4,
+                    "median": -0.12076256964482629,
+                    "secs": 3600
+                },
+                {
+                    "emptied": 0,
+                    "known": 4,
+                    "median": -0.0776238430033756,
+                    "secs": 86400
+                },
+                {
+                    "emptied": 0,
+                    "known": 0,
+                    "median": null,
+                    "secs": 604800
+                }
+            ],
+            "group": "brief"
+        },
+        {
+            "after": [
+                {
+                    "emptied": 0,
+                    "known": 1,
+                    "median": -0.8559581391668574,
+                    "secs": 3600
+                },
+                {
+                    "emptied": 0,
+                    "known": 1,
+                    "median": -3.248738411609775e-05,
+                    "secs": 86400
+                },
+                {
+                    "emptied": 0,
+                    "known": 0,
+                    "median": null,
+                    "secs": 604800
+                }
+            ],
+            "group": "unclear"
+        }
+    ],
+    "running": true,
+    "watched": {
+        "lag_ledgers": 0,
+        "learning_until": null,
+        "ledgers": 86951,
+        "missing": 7562,
+        "since": 1797338120
+    }
+}

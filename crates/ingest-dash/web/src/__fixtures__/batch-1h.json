@@ -1,0 +1,569 @@
+{
+  "running": true,
+  "window": "1h",
+  "server_time": 1800000000,
+  "window_start": 1799996460,
+  "window_end": 1800000060,
+  "coverage": {
+    "first_ledger": 109005196,
+    "last_ledger": 109006068,
+    "ledgers_in_window": 870,
+    "gap_ledgers": 3,
+    "lag_ledgers": 2
+  },
+  "series": [
+    {
+      "t": 1799996460,
+      "all": 3,
+      "partial": 5,
+      "none": 79
+    },
+    {
+      "t": 1799996520,
+      "all": 4,
+      "partial": 6,
+      "none": 89
+    },
+    {
+      "t": 1799996580,
+      "all": 4,
+      "partial": 4,
+      "none": 88
+    },
+    {
+      "t": 1799996640,
+      "all": 3,
+      "partial": 5,
+      "none": 91
+    },
+    {
+      "t": 1799996700,
+      "all": 3,
+      "partial": 5,
+      "none": 91
+    },
+    {
+      "t": 1799996760,
+      "all": 2,
+      "partial": 4,
+      "none": 64
+    },
+    {
+      "t": 1799996820,
+      "all": 4,
+      "partial": 6,
+      "none": 87
+    },
+    {
+      "t": 1799996880,
+      "all": 3,
+      "partial": 4,
+      "none": 64
+    },
+    {
+      "t": 1799996940,
+      "all": 4,
+      "partial": 3,
+      "none": 69
+    },
+    {
+      "t": 1799997000,
+      "all": 3,
+      "partial": 4,
+      "none": 87
+    },
+    {
+      "t": 1799997060,
+      "all": 4,
+      "partial": 6,
+      "none": 81
+    },
+    {
+      "t": 1799997120,
+      "all": 4,
+      "partial": 6,
+      "none": 84
+    },
+    {
+      "t": 1799997180,
+      "all": 2,
+      "partial": 3,
+      "none": 66
+    },
+    {
+      "t": 1799997240,
+      "all": 3,
+      "partial": 5,
+      "none": 81
+    },
+    {
+      "t": 1799997300,
+      "all": 3,
+      "partial": 6,
+      "none": 84
+    },
+    {
+      "t": 1799997360,
+      "all": 2,
+      "partial": 5,
+      "none": 79
+    },
+    {
+      "t": 1799997420,
+      "all": 3,
+      "partial": 4,
+      "none": 80
+    },
+    {
+      "t": 1799997480,
+      "all": 4,
+      "partial": 5,
+      "none": 86
+    },
+    {
+      "t": 1799997540,
+      "all": 3,
+      "partial": 5,
+      "none": 83
+    },
+    {
+      "t": 1799997600,
+      "all": 3,
+      "partial": 4,
+      "none": 80
+    },
+    {
+      "t": 1799997660,
+      "all": 3,
+      "partial": 5,
+      "none": 79
+    },
+    {
+      "t": 1799997720,
+      "all": 3,
+      "partial": 4,
+      "none": 71
+    },
+    {
+      "t": 1799997780,
+      "all": 3,
+      "partial": 4,
+      "none": 86
+    },
+    {
+      "t": 1799997960,
+      "all": 4,
+      "partial": 5,
+      "none": 86
+    },
+    {
+      "t": 1799998020,
+      "all": 3,
+      "partial": 5,
+      "none": 89
+    },
+    {
+      "t": 1799998080,
+      "all": 3,
+      "partial": 5,
+      "none": 73
+    },
+    {
+      "t": 1799998140,
+      "all": 2,
+      "partial": 5,
+      "none": 69
+    },
+    {
+      "t": 1799998200,
+      "all": 2,
+      "partial": 5,
+      "none": 63
+    },
+    {
+      "t": 1799998260,
+      "all": 3,
+      "partial": 5,
+      "none": 84
+    },
+    {
+      "t": 1799998320,
+      "all": 3,
+      "partial": 4,
+      "none": 78
+    },
+    {
+      "t": 1799998380,
+      "all": 3,
+      "partial": 5,
+      "none": 87
+    },
+    {
+      "t": 1799998440,
+      "all": 3,
+      "partial": 4,
+      "none": 64
+    },
+    {
+      "t": 1799998500,
+      "all": 2,
+      "partial": 5,
+      "none": 76
+    },
+    {
+      "t": 1799998560,
+      "all": 2,
+      "partial": 4,
+      "none": 72
+    },
+    {
+      "t": 1799998620,
+      "all": 3,
+      "partial": 4,
+      "none": 86
+    },
+    {
+      "t": 1799998680,
+      "all": 2,
+      "partial": 6,
+      "none": 74
+    },
+    {
+      "t": 1799998740,
+      "all": 3,
+      "partial": 5,
+      "none": 70
+    },
+    {
+      "t": 1799998800,
+      "all": 4,
+      "partial": 6,
+      "none": 86
+    },
+    {
+      "t": 1799998860,
+      "all": 2,
+      "partial": 4,
+      "none": 71
+    },
+    {
+      "t": 1799998920,
+      "all": 4,
+      "partial": 5,
+      "none": 72
+    },
+    {
+      "t": 1799998980,
+      "all": 4,
+      "partial": 5,
+      "none": 89
+    },
+    {
+      "t": 1799999040,
+      "all": 3,
+      "partial": 6,
+      "none": 88
+    },
+    {
+      "t": 1799999100,
+      "all": 3,
+      "partial": 5,
+      "none": 88
+    },
+    {
+      "t": 1799999160,
+      "all": 4,
+      "partial": 6,
+      "none": 82
+    },
+    {
+      "t": 1799999220,
+      "all": 2,
+      "partial": 4,
+      "none": 69
+    },
+    {
+      "t": 1799999280,
+      "all": 2,
+      "partial": 4,
+      "none": 65
+    },
+    {
+      "t": 1799999340,
+      "all": 3,
+      "partial": 5,
+      "none": 86
+    },
+    {
+      "t": 1799999400,
+      "all": 2,
+      "partial": 5,
+      "none": 71
+    },
+    {
+      "t": 1799999460,
+      "all": 4,
+      "partial": 6,
+      "none": 79
+    },
+    {
+      "t": 1799999520,
+      "all": 3,
+      "partial": 4,
+      "none": 70
+    },
+    {
+      "t": 1799999580,
+      "all": 3,
+      "partial": 5,
+      "none": 86
+    },
+    {
+      "t": 1799999640,
+      "all": 2,
+      "partial": 6,
+      "none": 82
+    },
+    {
+      "t": 1799999700,
+      "all": 2,
+      "partial": 5,
+      "none": 73
+    },
+    {
+      "t": 1799999760,
+      "all": 3,
+      "partial": 6,
+      "none": 75
+    },
+    {
+      "t": 1799999820,
+      "all": 4,
+      "partial": 4,
+      "none": 75
+    },
+    {
+      "t": 1799999880,
+      "all": 3,
+      "partial": 4,
+      "none": 80
+    },
+    {
+      "t": 1799999940,
+      "all": 4,
+      "partial": 5,
+      "none": 79
+    },
+    {
+      "t": 1800000000,
+      "all": 3,
+      "partial": 4,
+      "none": 64
+    }
+  ],
+  "totals": {
+    "batches": 5004,
+    "applied_share": 0.09072741806554756,
+    "fee_drops": 1252234,
+    "wasted_fee_drops": 1014310,
+    "senders": 2144,
+    "traders": 29
+  },
+  "patterns": [
+    {
+      "pattern": "Payment + Payment",
+      "count": 2572,
+      "applied_share": 0.059875583203732506
+    },
+    {
+      "pattern": "OfferCreate + OfferCreate",
+      "count": 609,
+      "applied_share": 0.41050903119868637
+    },
+    {
+      "pattern": "OfferCreate + AccountSet",
+      "count": 402,
+      "applied_share": 0.11940298507462686
+    },
+    {
+      "pattern": "Payment + Payment + Payment",
+      "count": 210,
+      "applied_share": 0.01904761904761905
+    },
+    {
+      "pattern": "TrustSet + Payment",
+      "count": 144,
+      "applied_share": 0.5
+    },
+    {
+      "pattern": "OfferCreate + OfferCreate + OfferCreate + OfferCreate",
+      "count": 90,
+      "applied_share": 0.07777777777777778
+    },
+    {
+      "pattern": "AMMDeposit + AMMWithdraw",
+      "count": 51,
+      "applied_share": 0
+    },
+    {
+      "pattern": "Payment + OfferCreate",
+      "count": 33,
+      "applied_share": 1
+    },
+    {
+      "pattern": "OfferCancel + OfferCreate",
+      "count": 18,
+      "applied_share": 0.3333333333333333
+    },
+    {
+      "pattern": "NFTokenMint + NFTokenCreateOffer",
+      "count": 7,
+      "applied_share": 1
+    }
+  ],
+  "traders": [
+    {
+      "trader": "rDdCYqPZ2mUj6DkdJyEwYSHgcrC4kxtzjs",
+      "count": 1412,
+      "senders": 471,
+      "applied_share": 0.029745042492917848,
+      "fee_drops": 338880
+    },
+    {
+      "trader": "rDa1rMpo4VeWZJwZqVP7792aByrrqkxSFN",
+      "count": 655,
+      "senders": 164,
+      "applied_share": 0.07022900763358779,
+      "fee_drops": 165060
+    },
+    {
+      "trader": "rnt8PbBFT7idcLyj9PNgxjZi9Z1RiRX3QL",
+      "count": 410,
+      "senders": 82,
+      "applied_share": 0.10975609756097561,
+      "fee_drops": 108240
+    },
+    {
+      "trader": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
+      "count": 301,
+      "senders": 50,
+      "applied_share": 0.029900332225913623,
+      "fee_drops": 83076
+    },
+    {
+      "trader": "rLHzPsX6oXkzU2qL12kHCH8G8cnZv1rBJh",
+      "count": 220,
+      "senders": 31,
+      "applied_share": 0.06818181818181818,
+      "fee_drops": 63360
+    },
+    {
+      "trader": "rPEPPER7kfTD9w2To4CQk6UCfuHM9c6GDY",
+      "count": 160,
+      "senders": 20,
+      "applied_share": 0.1125,
+      "fee_drops": 48000
+    },
+    {
+      "trader": "rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh",
+      "count": 98,
+      "senders": 11,
+      "applied_share": 0.030612244897959183,
+      "fee_drops": 30576
+    },
+    {
+      "trader": "rU2mEJSLqBRkYLVTv55rFTgQajkLTnT6mA",
+      "count": 61,
+      "senders": 6,
+      "applied_share": 0.06557377049180328,
+      "fee_drops": 19764
+    },
+    {
+      "trader": "r9cZA1mLK5R5Am25ArfXFmqgNwjZgnfk59",
+      "count": 40,
+      "senders": 4,
+      "applied_share": 0.1,
+      "fee_drops": 13440
+    },
+    {
+      "trader": "rGWrZyQqhTp9Xu7G5Pkayo7bXjH4k4QYpf",
+      "count": 22,
+      "senders": 2,
+      "applied_share": 0.045454545454545456,
+      "fee_drops": 7656
+    }
+  ],
+  "shape": {
+    "mode": {
+      "all_or_nothing": 4904,
+      "independent": 97,
+      "only_one": 2,
+      "until_failure": 1
+    },
+    "n_inner": {
+      "2": 4003,
+      "3": 901,
+      "4": 88,
+      "8": 12
+    },
+    "accounts": {
+      "single": 1101,
+      "multi": 3903
+    }
+  },
+  "pairs": [
+    {
+      "assets": [
+        "RLUSD.rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+        "XRP"
+      ],
+      "label": "RLUSD / XRP",
+      "count": 2310,
+      "applied_share": 0.049783549783549784
+    },
+    {
+      "assets": [
+        "XAH.rswh1fvyLqHizBS2awu1vs6QcmwTBd9qiv",
+        "XRP"
+      ],
+      "label": "XAH / XRP",
+      "count": 520,
+      "applied_share": 0.1
+    },
+    {
+      "assets": [
+        "USD.rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
+        "XRP"
+      ],
+      "label": "USD / XRP",
+      "count": 301,
+      "applied_share": 0.08970099667774087
+    },
+    {
+      "assets": [
+        "XRP"
+      ],
+      "label": "XRP",
+      "count": 140,
+      "applied_share": 1
+    },
+    {
+      "assets": [
+        "534F4C4F00000000000000000000000000000000.rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
+        "XRP"
+      ],
+      "label": "534F4C4F… / XRP",
+      "count": 61,
+      "applied_share": 0.04918032786885246
+    },
+    {
+      "assets": [
+        "MPT:00000A1B2C3D4E5F60718293A4B5C6D7E8F90011223344",
+        "XRP"
+      ],
+      "label": "MPT:00000A1B… / XRP",
+      "count": 4,
+      "applied_share": 0
+    }
+  ]
+}

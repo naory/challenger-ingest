@@ -1,0 +1,41 @@
+{
+  "running": true,
+  "window": "1h",
+  "window_start": 1799996460,
+  "window_end": 1800000060,
+  "coverage": {
+    "first_ledger": 109005196,
+    "last_ledger": 109006117,
+    "ledgers_in_window": 922,
+    "expected_ledgers": 922,
+    "lag_ledgers": 1
+  },
+  "xrp_price": {
+    "value": 0.758,
+    "samples": 1214,
+    "as_of": null
+  },
+  "paid": {
+    "usd": 4100082.468804686,
+    "typical_usd": 830.12,
+    "xrp": 1251733.402117,
+    "rlusd": 3151268.55,
+    "unpriced": 214
+  },
+  "traded": {
+    "usd": 18699.791,
+    "typical_usd": 20.31,
+    "xrp": 18214.5,
+    "rlusd": 4893.2,
+    "unpriced": 37
+  },
+  "x402": {
+    "payments": 133,
+    "payers": 103,
+    "payees": 9,
+    "usd": 0.133,
+    "xrp": 0.0,
+    "rlusd": 0.133,
+    "unpriced": 0
+  }
+}

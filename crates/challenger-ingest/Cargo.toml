@@ -1,0 +1,35 @@
+[package]
+name = "challenger-ingest"
+description = "One supervised binary for the ingest-fetch, ingest-process, ingest-backfill and ingest-dash pipeline."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+env_logger.workspace = true
+ingest-log.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+ingest-backfill.workspace = true
+ingest-batch.workspace = true
+ingest-dash.workspace = true
+ingest-fetch.workspace = true
+ingest-process.workspace = true
+ingest-value.workspace = true
+ingest-route.workspace = true
+ingest-events.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+tempfile.workspace = true
+ureq.workspace = true
+
+[target.'cfg(unix)'.dev-dependencies]
+libc = "0.2"

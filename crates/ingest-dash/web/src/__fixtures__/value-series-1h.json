@@ -1,0 +1,1343 @@
+{
+  "running": true,
+  "window": "1h",
+  "window_start": 1799996460,
+  "window_end": 1800000060,
+  "bucket_secs": 60,
+  "series": [
+    {
+      "t": 1799996460,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 77267.24,
+        "typical_usd": 1115.23,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 1340.4,
+        "typical_usd": 41.6,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.761,
+        "samples": 28
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799996520,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 31820.87,
+        "typical_usd": 616.84,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 1555.08,
+        "typical_usd": 44.88,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.756,
+        "samples": 26
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799996580,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 155852.09,
+        "typical_usd": 1489.75,
+        "unpriced": 7
+      },
+      "traded": {
+        "usd": 561.23,
+        "typical_usd": 23.05,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.751,
+        "samples": 31
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799996640,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 25982.62,
+        "typical_usd": 461.06,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 586.87,
+        "typical_usd": 30.98,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.758,
+        "samples": 16
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799996700,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 22624.12,
+        "typical_usd": 303.86,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 847.81,
+        "typical_usd": 27.21,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.764,
+        "samples": 27
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799996760,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 100795.97,
+        "typical_usd": 899.09,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 401.14,
+        "typical_usd": 10.58,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.75,
+        "samples": 17
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799996820,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 75965.87,
+        "typical_usd": 1611.92,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 582.81,
+        "typical_usd": 18.02,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.759,
+        "samples": 28
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799996880,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 21159.55,
+        "typical_usd": 424.34,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 321.06,
+        "typical_usd": 8.19,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 34
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799996940,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 9946.97,
+        "typical_usd": 400.52,
+        "unpriced": 7
+      },
+      "traded": {
+        "usd": 266.59,
+        "typical_usd": 10.88,
+        "unpriced": 0
+      },
+      "price": {
+        "value": null,
+        "samples": 0
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799997000,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 48294.04,
+        "typical_usd": 831.6,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 832.5,
+        "typical_usd": 30.19,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.762,
+        "samples": 10
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799997060,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 93952.28,
+        "typical_usd": 1254.95,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 1162.41,
+        "typical_usd": 35.56,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 22
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799997120,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 54694.54,
+        "typical_usd": 1056.43,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 1663.91,
+        "typical_usd": 44.52,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.752,
+        "samples": 24
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997180,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 14773.79,
+        "typical_usd": 474.45,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 1207.33,
+        "typical_usd": 38.25,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.762,
+        "samples": 21
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799997240,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 32534.4,
+        "typical_usd": 479.28,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 303.05,
+        "typical_usd": 7.71,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.761,
+        "samples": 18
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799997300,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 70633.08,
+        "typical_usd": 1053.83,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 787.68,
+        "typical_usd": 43.02,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.765,
+        "samples": 33
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799997360,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 69502.19,
+        "typical_usd": 944.93,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 326.31,
+        "typical_usd": 14.27,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.755,
+        "samples": 12
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997420,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 62144.19,
+        "typical_usd": 1282.83,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 1212.27,
+        "typical_usd": 33.29,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.751,
+        "samples": 16
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799997540,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 62089.37,
+        "typical_usd": 637.95,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 923.01,
+        "typical_usd": 42.57,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 10
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799997600,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 67685.11,
+        "typical_usd": 1377.41,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 162.39,
+        "typical_usd": 7.25,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.751,
+        "samples": 18
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997660,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 34309.93,
+        "typical_usd": 400.44,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 433.44,
+        "typical_usd": 12.74,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.756,
+        "samples": 17
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799997720,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 115792.97,
+        "typical_usd": 1309.57,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 537.44,
+        "typical_usd": 21.42,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.763,
+        "samples": 25
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997780,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 44017.54,
+        "typical_usd": 402.03,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 855.04,
+        "typical_usd": 27.28,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.763,
+        "samples": 32
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997840,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 53175.6,
+        "typical_usd": 851.82,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 187.31,
+        "typical_usd": 6.47,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.76,
+        "samples": 26
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799997900,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 32137.63,
+        "typical_usd": 333.6,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 646.46,
+        "typical_usd": 27.61,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.753,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799997960,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 16135.84,
+        "typical_usd": 406.72,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 672.94,
+        "typical_usd": 32.47,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.75,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799998020,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 3212480.55,
+        "typical_usd": 789.16,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 689.31,
+        "typical_usd": 20.22,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.76,
+        "samples": 19
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998080,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 8694.6,
+        "typical_usd": 307.02,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 168.81,
+        "typical_usd": 6.47,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.753,
+        "samples": 22
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799998140,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 20507.84,
+        "typical_usd": 431.32,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 713.36,
+        "typical_usd": 21.79,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.76,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998200,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 43250.32,
+        "typical_usd": 474.72,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 373.41,
+        "typical_usd": 9.12,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.762,
+        "samples": 23
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799998260,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 50073.9,
+        "typical_usd": 1643.68,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 232.37,
+        "typical_usd": 7.65,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.756,
+        "samples": 17
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799998320,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 52855.61,
+        "typical_usd": 667.32,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 512.74,
+        "typical_usd": 21.98,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 21
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799998380,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 39201.27,
+        "typical_usd": 1450.82,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 1418.31,
+        "typical_usd": 39.43,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.761,
+        "samples": 28
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799998440,
+      "ledgers": 10,
+      "expected": 16,
+      "paid": {
+        "usd": 86315.7,
+        "typical_usd": 1174.71,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 317.11,
+        "typical_usd": 15.16,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.765,
+        "samples": 20
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998500,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 139875.94,
+        "typical_usd": 1195.68,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 140.23,
+        "typical_usd": 6.58,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.751,
+        "samples": 25
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998560,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 92736.26,
+        "typical_usd": 1045.59,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 616.18,
+        "typical_usd": 27.46,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.76,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799998620,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 137559.56,
+        "typical_usd": 1315.66,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 850.07,
+        "typical_usd": 43.33,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.753,
+        "samples": 33
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998680,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 41112.35,
+        "typical_usd": 854.01,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 150.42,
+        "typical_usd": 6.06,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.765,
+        "samples": 23
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799998740,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 47171.13,
+        "typical_usd": 879.82,
+        "unpriced": 7
+      },
+      "traded": {
+        "usd": 198.71,
+        "typical_usd": 7.25,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.762,
+        "samples": 16
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799998800,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 36532.86,
+        "typical_usd": 718.08,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 567.41,
+        "typical_usd": 14.98,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799998860,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 119740.58,
+        "typical_usd": 1511.1,
+        "unpriced": 1
+      },
+      "traded": {
+        "usd": 584.09,
+        "typical_usd": 19.58,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 33
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799998980,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 28348.57,
+        "typical_usd": 1105.85,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 764.61,
+        "typical_usd": 37.65,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.763,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799999040,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 66695.28,
+        "typical_usd": 774.94,
+        "unpriced": 7
+      },
+      "traded": {
+        "usd": 749.95,
+        "typical_usd": 29.06,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 18
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799999100,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 26692.74,
+        "typical_usd": 357.71,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 372.45,
+        "typical_usd": 17.84,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.755,
+        "samples": 28
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799999160,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 132597.42,
+        "typical_usd": 1187.7,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 1297.14,
+        "typical_usd": 44.02,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.753,
+        "samples": 32
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799999220,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 26412.13,
+        "typical_usd": 842.3,
+        "unpriced": 7
+      },
+      "traded": {
+        "usd": 1038.46,
+        "typical_usd": 35.93,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.764,
+        "samples": 31
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799999280,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 88337.25,
+        "typical_usd": 766.75,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 888.69,
+        "typical_usd": 36.3,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 32
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799999340,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 104668.32,
+        "typical_usd": 1203.23,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 665.97,
+        "typical_usd": 20.96,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.764,
+        "samples": 29
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799999400,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 79733.23,
+        "typical_usd": 1522.05,
+        "unpriced": 0
+      },
+      "traded": {
+        "usd": 332.61,
+        "typical_usd": 8.38,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.763,
+        "samples": 34
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799999460,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 82880.56,
+        "typical_usd": 741.66,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 1716.08,
+        "typical_usd": 42.14,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.755,
+        "samples": 27
+      },
+      "x402": {
+        "payments": 1,
+        "usd": 0.001
+      }
+    },
+    {
+      "t": 1799999520,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 106975.01,
+        "typical_usd": 1138.91,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 1214.05,
+        "typical_usd": 44.82,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.764,
+        "samples": 11
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799999580,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 110522.06,
+        "typical_usd": 1496.62,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 611.83,
+        "typical_usd": 21.95,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.753,
+        "samples": 14
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799999640,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 79741.44,
+        "typical_usd": 700.28,
+        "unpriced": 6
+      },
+      "traded": {
+        "usd": 1471.09,
+        "typical_usd": 42.91,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 25
+      },
+      "x402": {
+        "payments": 2,
+        "usd": 0.002
+      }
+    },
+    {
+      "t": 1799999700,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 39786.12,
+        "typical_usd": 585.88,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 229.75,
+        "typical_usd": 7.99,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.752,
+        "samples": 20
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799999760,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 20953.48,
+        "typical_usd": 631.47,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 478.38,
+        "typical_usd": 12.64,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 10
+      },
+      "x402": {
+        "payments": 4,
+        "usd": 0.004
+      }
+    },
+    {
+      "t": 1799999820,
+      "ledgers": 15,
+      "expected": 15,
+      "paid": {
+        "usd": 83718.51,
+        "typical_usd": 927.11,
+        "unpriced": 4
+      },
+      "traded": {
+        "usd": 788.93,
+        "typical_usd": 35.28,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.763,
+        "samples": 32
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    },
+    {
+      "t": 1799999880,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 113459.5,
+        "typical_usd": 1042.77,
+        "unpriced": 2
+      },
+      "traded": {
+        "usd": 1334.29,
+        "typical_usd": 35.19,
+        "unpriced": 0
+      },
+      "price": {
+        "value": 0.754,
+        "samples": 30
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1799999940,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 179377.51,
+        "typical_usd": 1587.16,
+        "unpriced": 5
+      },
+      "traded": {
+        "usd": 365.8,
+        "typical_usd": 11.94,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.757,
+        "samples": 10
+      },
+      "x402": {
+        "payments": 0,
+        "usd": 0
+      }
+    },
+    {
+      "t": 1800000000,
+      "ledgers": 16,
+      "expected": 16,
+      "paid": {
+        "usd": 126249.3,
+        "typical_usd": 1376.08,
+        "unpriced": 3
+      },
+      "traded": {
+        "usd": 141.65,
+        "typical_usd": 6.53,
+        "unpriced": 1
+      },
+      "price": {
+        "value": 0.764,
+        "samples": 11
+      },
+      "x402": {
+        "payments": 3,
+        "usd": 0.003
+      }
+    }
+  ]
+}

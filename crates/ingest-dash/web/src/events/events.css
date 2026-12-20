@@ -1,0 +1,24 @@
+/* Events tab: a list, newest first. */
+.events { list-style: none; margin: 0; padding: 0; }
+.event { padding: 12px 0; border-top: 1px solid var(--hairline); }
+.event:first-child { border-top: 0; padding-top: 0; }
+.event:last-child { padding-bottom: 0; }
+.event-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.event-head h3 { margin: 0; font-size: 14px; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+.event-head time { font-size: 12px; color: var(--text-3); }
+.event p { margin: 4px 0 0; font-size: 13px; color: var(--text-2); }
+.event .again { color: var(--amber); }
+.event .who { font-size: 12px; color: var(--text-3); }
+
+.outcomes { width: 100%; border-collapse: collapse; font-size: 13px; }
+.outcomes th, .outcomes td { padding: 8px 0 8px 8px; text-align: right; font-weight: 400; vertical-align: top; color: var(--text); }
+.outcomes th:first-child { padding-left: 0; text-align: left; color: var(--text-2); }
+.outcomes thead th { color: var(--text-3); font-size: 12px; }
+.outcomes tbody tr { border-top: 1px solid var(--hairline); }
+.outcomes small { display: block; font-size: 11px; color: var(--text-3); }
+
+@media (max-width: 480px) {
+  .stats.event-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .event-stats .stat { padding: 8px; justify-content: space-between; }
+  .event-stats .stat .v { font-size: 19px; }
+}
