@@ -11,9 +11,9 @@ import { decodeTiles } from './tiles';
 
 interface Props {
   card: ExplorerCard;
-  /** The newest ledger: marked, and its tiles fade in. */
+  /** The newest ledger: marked. */
   live: boolean;
-  /** Just arrived at the front of the strip: slides in. */
+  /** Just arrived while the strip follows the newest: its tiles pop in and its bars grow. */
   enter?: boolean;
   colors: ReadonlyMap<string, string>;
   /** The largest dollar amount among the cards on screen: the full length of a bar. */
@@ -79,7 +79,7 @@ function Value({ value, usdMax }: { value: ExplorerValue; usdMax: number }) {
   );
 }
 
-function Breakdown({ l, colors, live }: { l: ExplorerLedger; colors: ReadonlyMap<string, string>; live: boolean }) {
+function Breakdown({ l, colors, fresh }: { l: ExplorerLedger; colors: ReadonlyMap<string, string>; fresh: boolean }) {
   const [dim, setDim] = useState<number | null>(null);
   const colorOf = (i: number) => colors.get(l.types[i]?.type ?? '') ?? OTHER_COLOR;
   // Legend: each coloured type, then everything else as one Other entry.
@@ -101,12 +101,12 @@ function Breakdown({ l, colors, live }: { l: ExplorerLedger; colors: ReadonlyMap
   const label = `${plural(l.tx_count)}: ${legend.map((e) => `${int(e.n)} ${e.label}`).join(', ')}`;
   return (
     <>
-      <div class={`xt${live ? ' fresh' : ''}`} role="img" aria-label={label} data-size={tileSize(tiles.length)}>
+      <div class={`xt${fresh ? ' fresh' : ''}`} role="img" aria-label={label} data-size={tileSize(tiles.length)}>
         {tiles.map((t, i) => {
           const type = l.types[t.type]?.type ?? 'Unknown';
           const at = order[t.type] ?? -1;
           const cls = `${t.cls === 'tes' ? '' : 'f'}${dim !== null && dim !== at ? ' dim' : ''}`.trim();
-          return <i key={i} class={cls || undefined} style={{ '--c': colorOf(t.type), '--i': live ? i : undefined }}
+          return <i key={i} class={cls || undefined} style={{ '--c': colorOf(t.type), '--i': fresh ? i : undefined }}
             title={`${type} · ${RESULT[t.cls]}`} />;
         })}
       </div>
@@ -142,7 +142,7 @@ export const LedgerCard = memo(function LedgerCard({ card, live, enter, colors, 
       </header>
       <p class="xc-count">{plural(card.tx_count)}{card.complete ? `, ${int(failed)} failed` : ''}</p>
       {card.complete
-        ? <Breakdown l={card} colors={colors} live={live} />
+        ? <Breakdown l={card} colors={colors} fresh={enter === true} />
         : <p class="xc-gone">Breakdown no longer stored</p>}
       <hr class="xc-hr" />
       {card.value ? <Value value={card.value} usdMax={usdMax} /> : <p class="xv-none">Value: {why}</p>}

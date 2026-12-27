@@ -30,8 +30,59 @@
 .xc:hover { border-color: var(--control-border); transform: translateY(-2px); }
 .xc.live { border-color: color-mix(in srgb, var(--verified) 55%, var(--hairline));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--verified) 18%, transparent), 0 0 30px -12px var(--verified); }
-.xc.enter { animation: xc-in .25s cubic-bezier(.2, .8, .2, 1); }
-@keyframes xc-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+/* A ledger arriving. It appears in the place the waiting card held, its header and counts rise
+   in, its outline flares, and then the next waiting card pushes the whole row along. */
+.xc.enter:not(.xc-pending) { animation: xc-flare 1.4s ease-out; }
+.xc.enter:not(.xc-pending) > .xc-top, .xc.enter:not(.xc-pending) > .xc-count,
+.xc.enter:not(.xc-pending) > .xl, .xc.enter:not(.xc-pending) > .xv, .xc.enter:not(.xc-pending) > .xv-none {
+  animation: xc-rise .5s cubic-bezier(.22, 1, .36, 1) both; }
+.xc.enter:not(.xc-pending) > .xc-count { animation-delay: .06s; }
+.xc.enter:not(.xc-pending) > .xl { animation-delay: .5s; }
+.xc.enter:not(.xc-pending) > .xv, .xc.enter:not(.xc-pending) > .xv-none { animation-delay: .6s; }
+.xc.enter .xv-bar i { transform-origin: left; animation: xv-grow .8s cubic-bezier(.22, 1, .36, 1) .7s both; }
+@keyframes xc-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes xv-grow { from { transform: scaleX(0); } }
+@keyframes xc-flare {
+  0% { box-shadow: 0 0 0 2px var(--verified), 0 0 44px -4px var(--verified); }
+  100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--verified) 18%, transparent), 0 0 30px -12px var(--verified); }
+}
+
+/* The next ledger, not validated yet. */
+.xc-pending { border-style: dashed; border-color: color-mix(in srgb, var(--verified) 30%, var(--hairline));
+  background: color-mix(in srgb, var(--surface) 60%, transparent); align-items: stretch; }
+.xc-pending:hover { transform: none; }
+.xc-pending .xc-seq { color: var(--text-2); }
+.xc-pending.enter { animation: xq-push .65s cubic-bezier(.22, 1, .36, 1) .55s both; }
+@keyframes xq-push {
+  from { margin-left: calc(-1 * (var(--xc-w) + 14px)); opacity: 0; }
+  40% { opacity: 0; }
+  to { margin-left: 0; opacity: 1; }
+}
+.xq-mark { margin: 34px auto 14px; width: 76px; color: var(--verified); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--verified) 45%, transparent)); }
+.xrp-mark { display: block; width: 100%; overflow: visible; animation: xrp-breathe 2.4s ease-in-out infinite; }
+.xrp-mark path { fill: currentColor; stroke: currentColor; stroke-width: 12; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; animation: xrp-trace 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.xrp-mark path + path { animation-delay: .2s; }
+/* Each half is traced, fills, then unravels the way it came. */
+@keyframes xrp-trace {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  42% { stroke-dashoffset: 0; fill-opacity: 0; }
+  56%, 74% { stroke-dashoffset: 0; fill-opacity: 1; }
+  100% { stroke-dashoffset: -1; fill-opacity: 0; }
+}
+@keyframes xrp-breathe { 0%, 100% { transform: scale(.94); } 60% { transform: scale(1.05); } }
+.xq-text { margin: 0; text-align: center; color: var(--text-3); font-size: 12.5px; }
+.xq-dots i { font-style: normal; animation: xq-dot 1.2s infinite both; }
+.xq-dots i:nth-child(2) { animation-delay: .15s; }
+.xq-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes xq-dot { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }
+/* Faint tiles where the transactions will be, with a wave running through them. */
+.xq-ghost { display: grid; grid-template-columns: repeat(auto-fill, 10px); grid-auto-rows: 10px; gap: 2px; margin-top: auto;
+  padding-top: 18px; }
+.xq-ghost i { border-radius: 2px; background: var(--text-3); opacity: .1;
+  animation: xq-wave 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * 45ms); }
+@keyframes xq-wave { 0%, 100% { opacity: .08; } 35% { opacity: .32; } }
 .xc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .xc-seq { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .xc-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--verified);
@@ -57,8 +108,9 @@
 .xt i.f { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c); opacity: .8; }
 .xt[data-size='4'] i.f, .xt[data-size='6'] i.f { box-shadow: inset 0 0 0 1px var(--c); }
 .xt i.dim { opacity: .18; }
-.xt.fresh i { animation: xt-in .18s both; animation-delay: calc(min(var(--i), 220) * 1.8ms); }
-@keyframes xt-in { from { opacity: 0; transform: scale(.4); } }
+/* Tiles pop in one after another, in the order the ledger applied them (at most ~0.8 s in all). */
+.xt.fresh i { animation: xt-pop .36s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(min(var(--i), 320) * 2.2ms + 120ms); }
+@keyframes xt-pop { from { opacity: 0; transform: scale(0); } }
 
 .xl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 12px; color: var(--text-2); }
 .xl li { cursor: default; border-radius: 4px; white-space: nowrap; }
@@ -80,7 +132,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .xc, .xt i, .xv-bar i { transition: none; }
-  .xc.enter, .xt.fresh i { animation: none; }
+  .xc.enter, .xc.enter > *, .xc.enter .xv-bar i, .xt.fresh i, .xrp-mark, .xrp-mark path, .xq-dots i, .xq-ghost i { animation: none; }
+  .xrp-mark path { stroke-dasharray: none; }
   .xc:hover { transform: none; }
 }
 @media (max-width: 480px) {

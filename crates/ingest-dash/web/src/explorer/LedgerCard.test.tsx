@@ -131,4 +131,13 @@ describe('LedgerCard', () => {
     expect(c.textContent).toContain('Breakdown no longer stored');
     expect(c.querySelector('.xv-row')).not.toBeNull();
   });
+
+  it('pops its tiles in only when it has just arrived', () => {
+    const l = by(top) as ExplorerLedger;
+    expect(show(l, { live: true }).querySelector('.xt')!.classList.contains('fresh')).toBe(false);
+    cleanup();
+    const c = show(l, { live: true, enter: true });
+    expect(c.querySelector('.xt')!.classList.contains('fresh')).toBe(true);
+    expect((c.querySelectorAll('.xt i')[3] as HTMLElement).style.getPropertyValue('--i')).toBe('3');
+  });
 });

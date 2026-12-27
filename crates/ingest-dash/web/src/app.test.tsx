@@ -303,7 +303,7 @@ describe('App', () => {
     expect(explorerCalls()).toHaveLength(0);
     fireEvent.click(getByRole('tab', { name: 'Explorer' }));
     await flush();
-    expect(getByRole('tabpanel').querySelectorAll('.xc')).toHaveLength(12);
+    expect(getByRole('tabpanel').querySelectorAll('.xc[data-seq]')).toHaveLength(12);
     expect(queryByRole('group', { name: 'Time window' })).toBeNull();
     expect(explorerCalls()).toHaveLength(1);
     await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
