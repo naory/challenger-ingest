@@ -96,7 +96,7 @@ impl Sums {
 
 /// USD for an amount at `price` (RLUSD per XRP), RLUSD at $1. Unknown when there is XRP and no
 /// price.
-fn usd(drops: i64, rlusd: f64, price: Option<f64>) -> Option<f64> {
+pub(crate) fn usd(drops: i64, rlusd: f64, price: Option<f64>) -> Option<f64> {
     match price {
         _ if drops == 0 => Some(rlusd),
         Some(p) => Some(drops as f64 / DROPS * p + rlusd),
@@ -186,6 +186,11 @@ pub(crate) fn expected_ledgers(
     }
 }
 
+pub(crate) const Q_PRICE_SAMPLES: &str =
+    "SELECT price, xrp_drops FROM prices WHERE close_time >= ?1 AND close_time < ?2";
+pub(crate) const Q_PRICE_BEFORE: &str = "SELECT price, close_time FROM prices WHERE close_time < ?1
+     ORDER BY close_time DESC, seq DESC LIMIT 1";
+
 /// The XRP price of `[start, end)`: the XRP-volume-weighted median of its samples, else the
 /// latest earlier one.
 /// Returns (price, close time of the earlier sample when that was used, samples in range).
@@ -195,19 +200,16 @@ pub(crate) fn window_price(
     end: i64,
 ) -> rusqlite::Result<(Option<f64>, Option<i64>, usize)> {
     let mut samples: Vec<(f64, i64)> = conn
-        .prepare("SELECT price, xrp_drops FROM prices WHERE close_time >= ?1 AND close_time < ?2")?
+        .prepare(Q_PRICE_SAMPLES)?
         .query_map(params![start, end], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?;
     let n = samples.len();
     let (price, as_of) = match weighted_median(&mut samples) {
         Some(p) => (Some(p), None),
         None => conn
-            .query_row(
-                "SELECT price, close_time FROM prices WHERE close_time < ?1
-                 ORDER BY close_time DESC, seq DESC LIMIT 1",
-                [start],
-                |r| Ok((Some(r.get::<_, f64>(0)?), Some(r.get::<_, i64>(1)?))),
-            )
+            .query_row(Q_PRICE_BEFORE, [start], |r| {
+                Ok((Some(r.get::<_, f64>(0)?), Some(r.get::<_, i64>(1)?)))
+            })
             .optional()?
             .unwrap_or((None, None)),
     };

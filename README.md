@@ -81,6 +81,7 @@ where it stopped.
 | Swaps | how swaps were routed (AMM, DEX or both), which fail, and bursts of failures |
 | Bots | who makes the swaps, same-ledger arbitrage after fees, and accounts that act together |
 | Events | large withdrawals from AMM pools, sharp price drops, and what the price did afterwards |
+| Explorer | each ledger as a card: its transactions by type, and the value paid and traded |
 
 More in [docs/dashboard.md](docs/dashboard.md).
 

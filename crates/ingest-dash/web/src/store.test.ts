@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Bucket, LedgerEvent, LedgerRow, Snapshot } from './api';
-import { applyGap, applyLedger, GAP_REFETCH_MS, loadEpoch, recomputeTotals, snapshot, wireEvents } from './store';
+import { applyGap, applyLedger, GAP_REFETCH_MS, loadEpoch, recomputeTotals, snapshot, wireEvents, explorerSeqFromHash, tabFromHash } from './store';
 
 const bucket = (t: number, tes: number, extra: Partial<Bucket> = {}): Bucket => ({
   t,
@@ -158,5 +158,19 @@ describe('resync', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     stop();
+  });
+});
+
+describe('explorer in the URL hash', () => {
+  it('selects the Explorer tab with or without a ledger', () => {
+    expect(tabFromHash('#explorer')).toBe('explorer');
+    expect(tabFromHash('#explorer/123')).toBe('explorer');
+    expect(tabFromHash('#explorers')).toBe('activity');
+  });
+  it('reads the ledger number, or nothing', () => {
+    expect(explorerSeqFromHash('#explorer/42')).toBe(42);
+    for (const h of ['#explorer', '#explorer/', '#explorer/abc', '#explorer/-1', '#explorer/1.5', '#explorer/0', '#value/42', '#explorer/12x']) {
+      expect(explorerSeqFromHash(h), h).toBeNull();
+    }
   });
 });

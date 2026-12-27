@@ -24,9 +24,9 @@ html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-
   /* single column */
   main, .stats { display: grid; grid-template-columns: minmax(0, 1fr); }
   .bar { flex-wrap: wrap; }
-  /* six tabs fit down to 320px */
+  /* seven tabs fit down to 320px */
   .tabs { flex: 1 0 100%; gap: 0; justify-content: space-between; }
-  .tab { padding: 10px 4px; }
+  .tab { padding: 10px 2px; font-size: 13px; }
 }
 @media (max-width: 419px) { .hb-side, .strip { display: none; } }
 .panel { min-width: 0; }

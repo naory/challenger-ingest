@@ -731,3 +731,60 @@ export async function fetchUnusual(): Promise<UnusualReport> {
   if (!isUnusualReport(j)) throw new Error('unusual: unexpected shape');
   return j;
 }
+
+// ---- Explorer tab: mirrors crates/ingest-dash/src/explorer.rs `page()` exactly ----
+
+export interface ExplorerType { type: string; ok: number; failed: number }
+export interface ExplorerValue {
+  paid_xrp_drops: number; paid_rlusd: number; paid_unpriced: number;
+  traded_xrp_drops: number; traded_rlusd: number; traded_unpriced: number;
+  /** XRP at the page's price plus RLUSD at $1; `null` when there is XRP and no price. */
+  paid_usd: number | null; traded_usd: number | null;
+}
+export interface ExplorerLedger {
+  seq: number; close_time: number; source: string; tx_count: number;
+  /** False when the stored transaction rows no longer number `tx_count`: no types, no tiles. */
+  complete: boolean;
+  types: ExplorerType[];
+  /** Two characters per transaction, in ledger order: see `explorer/tiles.ts`. */
+  tiles: string;
+  value: ExplorerValue | null;
+}
+export interface ExplorerGap { seq: number; gap: true }
+export type ExplorerCard = ExplorerLedger | ExplorerGap;
+export interface ExplorerPage {
+  newest: number | null; oldest: number | null; oldest_with_txs: number | null;
+  value_running: boolean; xrp_price: number | null;
+  /** Newest first, contiguous. */
+  ledgers: ExplorerCard[];
+}
+export const isGapCard = (c: ExplorerCard): c is ExplorerGap => 'gap' in c;
+
+const isExplorerValue = (v: unknown): boolean =>
+  isRec(v) && num(v.paid_xrp_drops) && num(v.paid_rlusd) && num(v.paid_unpriced)
+  && num(v.traded_xrp_drops) && num(v.traded_rlusd) && num(v.traded_unpriced)
+  && numOrNull(v.paid_usd) && numOrNull(v.traded_usd);
+const isExplorerCard = (v: unknown): boolean => {
+  if (!isRec(v) || !num(v.seq)) return false;
+  if ('gap' in v) return v.gap === true;
+  return num(v.close_time) && typeof v.source === 'string' && num(v.tx_count)
+    && typeof v.complete === 'boolean' && typeof v.tiles === 'string'
+    && isArr(v.types, (t) => isRec(t) && typeof t.type === 'string' && num(t.ok) && num(t.failed))
+    && (v.value === null || isExplorerValue(v.value));
+};
+export function isExplorerPage(v: unknown): v is ExplorerPage {
+  return isRec(v) && numOrNull(v.newest) && numOrNull(v.oldest) && numOrNull(v.oldest_with_txs)
+    && typeof v.value_running === 'boolean' && numOrNull(v.xrp_price) && isArr(v.ledgers, isExplorerCard);
+}
+
+export async function fetchExplorer(before?: number, limit?: number): Promise<ExplorerPage> {
+  const q = new URLSearchParams();
+  if (before !== undefined) q.set('before', String(before));
+  if (limit !== undefined) q.set('limit', String(limit));
+  const qs = q.toString();
+  const r = await fetch(`/api/explorer${qs ? `?${qs}` : ''}`);
+  if (!r.ok) throw new Error(`explorer ${r.status}`);
+  const j: unknown = await r.json();
+  if (!isExplorerPage(j)) throw new Error('explorer: unexpected shape');
+  return j;
+}
