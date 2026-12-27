@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './__fixtures__/snapshot-1h.json';
-import { isSnapshot } from './api';
+import explorer from './__fixtures__/explorer.json';
+import { isExplorerPage, isSnapshot } from './api';
 import { recomputeTotals } from './store';
 
 describe('snapshot contract (real server JSON)', () => {
@@ -23,5 +24,20 @@ describe('snapshot contract (real server JSON)', () => {
     expect(t.by_type).toEqual(fixture.totals.by_type);
     expect(t.fees_per_hour_drops).toBe(fixture.totals.fees_per_hour_drops);
     expect(t.success_rate).toBeCloseTo(fixture.totals.success_rate, 12);
+  });
+});
+
+describe('explorer contract', () => {
+  it('satisfies the ExplorerPage type guard', () => {
+    expect(isExplorerPage(explorer)).toBe(true);
+    expect(isExplorerPage({ ...explorer, newest: null, oldest: null, oldest_with_txs: null, xrp_price: null, ledgers: [] })).toBe(true);
+  });
+  it('rejects mangled pages', () => {
+    const { ledgers: _l, ...rest } = explorer;
+    expect(isExplorerPage(rest)).toBe(false);
+    const { tiles: _t, ...noTiles } = explorer.ledgers[0] as Record<string, unknown>;
+    expect(isExplorerPage({ ...explorer, ledgers: [noTiles] })).toBe(false);
+    expect(isExplorerPage({ ...explorer, ledgers: [{ seq: 1, gap: false }] })).toBe(false);
+    expect(isExplorerPage({ ...explorer, value_running: 'yes' })).toBe(false);
   });
 });

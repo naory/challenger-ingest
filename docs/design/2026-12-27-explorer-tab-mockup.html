@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explorer tab mockups</title>
+<style>
+:root{--bg:#070B14;--surface:#0E1524;--surface-2:#141D31;--text:#E8EDF7;--text-2:#A3AFC8;--text-3:#7C8AA8;
+--verified:#2DE2C4;--amber:#FFB547;--coral:#FF6B7A;--violet:#8B7BFF;--cyan:#4CC9F0;--hairline:#26324D;
+--c0:#8B7BFF;--c1:#2FA8D4;--c2:#4A64D8;--c3:#C85CC0;--c4:#6A5AE0;--c5:#7C8AA8;
+--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);padding:28px 32px 60px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--text-2);margin:0 0 28px;max-width:760px}
+.opt{border:1px solid var(--hairline);border-radius:14px;margin:0 0 28px;background:#0A101D;cursor:pointer;transition:border-color .15s}
+.opt:hover{border-color:#3A4A70}
+.opt.selected{border-color:var(--verified);box-shadow:0 0 0 1px var(--verified)}
+.opt>header{display:flex;gap:12px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--hairline)}
+.opt>header b{font-size:15px}
+.opt>header span{color:var(--text-2)}
+.letter{font:600 12px var(--mono);color:var(--bg);background:var(--verified);border-radius:6px;padding:2px 8px}
+.stage{padding:18px;overflow:hidden}
+.tabs{display:flex;gap:18px;color:var(--text-3);font-size:13px;margin-bottom:16px}
+.tabs i{font-style:normal}.tabs .on{color:var(--text);border-bottom:2px solid var(--verified);padding-bottom:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rail{display:flex;gap:14px;align-items:stretch}
+.nav{align-self:center;color:var(--text-3);font-size:22px;padding:0 4px}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:14px;flex:0 0 250px}
+.card.live{border-color:#1E6F68;box-shadow:0 0 24px -8px var(--verified)}
+.card.dim{opacity:.55}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.seq{font:600 15px var(--mono)}
+.ago{color:var(--text-3);font-size:12px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verified);margin-right:6px}
+.big{font:600 30px var(--mono);margin:8px 0 0}
+.big small{font:400 12px var(--sans);color:var(--text-3);margin-left:6px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0;gap:1px}
+.bar i{display:block}
+.rows{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:12.5px;color:var(--text-2)}
+.rows .sw{width:8px;height:8px;border-radius:2px;align-self:center}
+.rows .n{font-family:var(--mono);color:var(--text)}
+.hr{height:1px;background:var(--hairline);margin:12px 0}
+.val{display:grid;grid-template-columns:52px 1fr auto;gap:5px 8px;align-items:center;font-size:12.5px}
+.val .k{color:var(--text-3)}
+.val .t{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.val .t i{display:block;height:100%;border-radius:3px}
+.val .v{font-family:var(--mono)}
+.fail{color:var(--coral);font-size:12px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin:10px 0}
+.tiles i{aspect-ratio:1;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text-2)}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:5px}
+.film{display:flex;gap:6px;align-items:flex-end;height:150px;border-bottom:1px solid var(--hairline);padding-bottom:0}
+.col{flex:1;display:flex;flex-direction:column-reverse;gap:1px;border-radius:3px 3px 0 0;overflow:hidden;opacity:.7;min-width:14px}
+.col.sel{opacity:1;outline:2px solid var(--verified);outline-offset:2px}
+.axis{display:flex;gap:6px;font:11px var(--mono);color:var(--text-3);margin-top:6px}
+.axis span{flex:1;text-align:center;min-width:14px;overflow:hidden}
+.detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:18px;background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:16px}
+.detail h4{margin:0 0 8px;font-size:12px;color:var(--text-3);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.note{color:var(--text-3);font-size:12.5px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>Explorer tab: how should one ledger look?</h1>
+<p class="sub">Three ways to draw the ledger carousel, in the dashboard's own colours, with made-up but realistic numbers. Click the one you like, or tell me in the terminal what to mix. Colours are the same type colours the Activity tab uses.</p>
+
+<div class="opt" data-choice="a" onclick="pick(this)">
+  <header><span class="letter">A</span><b>Cards with a stacked bar</b><span>each ledger is a card: one bar split by type, the list under it, then paid and traded</span></header>
+  <div class="stage"><div class="tabs"><i>Activity</i><i>Batch</i><i>Value</i><i>Swaps</i><i>Bots</i><i>Events</i><i class="on">Explorer</i></div>
+  <div class="rail" id="a"></div></div>
+</div>
+
+<div class="opt" data-choice="b" onclick="pick(this)">
+  <header><span class="letter">B</span><b>Cards with a tile per transaction</b><span>closer to livenet: every transaction is a small square, failed ones hollow</span></header>
+  <div class="stage"><div class="tabs"><i>Activity</i><i>Batch</i><i>Value</i><i>Swaps</i><i>Bots</i><i>Events</i><i class="on">Explorer</i></div>
+  <div class="rail" id="b"></div></div>
+</div>
+
+<div class="opt" data-choice="c" onclick="pick(this)">
+  <header><span class="letter">C</span><b>Film strip with one ledger opened</b><span>many slim ledgers side by side; the selected one opens below with the full breakdown</span></header>
+  <div class="stage"><div class="tabs"><i>Activity</i><i>Batch</i><i>Value</i><i>Swaps</i><i>Bots</i><i>Events</i><i class="on">Explorer</i></div>
+  <div id="c"></div></div>
+</div>
+
+<script>
+const TYPES=['Payment','OfferCreate','OfferCancel','TrustSet','AMM','Other'];
+const COL=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+function rnd(s){let x=s;return()=>(x=(x*16807)%2147483647)/2147483647}
+function ledger(i){const r=rnd(1000+i*77);const base=[70,45,22,8,6,9].map(b=>Math.round(b*(0.5+r()*1.3)));
+  const total=base.reduce((a,b)=>a+b,0);
+  return{seq:109273601-i,ago:i===0?'now':(i*4)+' s ago',counts:base,total,fail:Math.round(total*(0.05+r()*0.2)),
+    paid:Math.round(2000+r()*260000),paidR:+(r()*900).toFixed(2),traded:Math.round(100+r()*9000),tradedR:+(r()*400).toFixed(2)}}
+const L=[...Array(24)].map((_,i)=>ledger(i));
+const fmt=n=>n.toLocaleString('en-US');
+const bar=l=>'<div class="bar">'+l.counts.map((c,i)=>`<i style="flex:${c};background:${COL[i]}"></i>`).join('')+'</div>';
+const rows=l=>'<div class="rows">'+l.counts.map((c,i)=>`<span class="sw" style="background:${COL[i]}"></span><span>${TYPES[i]}</span><span class="n">${c}</span>`).join('')+'</div>';
+const val=l=>`<div class="val"><span class="k">Paid</span><span class="t"><i style="width:${Math.min(100,Math.log10(l.paid)*18)}%;background:var(--verified)"></i></span><span class="v">${fmt(l.paid)} XRP</span>
+ <span class="k"></span><span></span><span class="v" style="color:var(--text-2)">+ ${l.paidR} RLUSD</span>
+ <span class="k">Traded</span><span class="t"><i style="width:${Math.min(100,Math.log10(l.traded)*18)}%;background:var(--amber)"></i></span><span class="v">${fmt(l.traded)} XRP</span>
+ <span class="k"></span><span></span><span class="v" style="color:var(--text-2)">+ ${l.tradedR} RLUSD</span></div>`;
+const head=(l,i)=>`<div class="top"><span class="seq">${i===0?'<span class="live-dot"></span>':''}${fmt(l.seq)}</span><span class="ago">${l.ago}</span></div>`;
+function cardA(l,i){return `<div class="card ${i===0?'live':''} ${i===3?'dim':''}">${head(l,i)}<div class="big">${l.total}<small>transactions</small></div>${bar(l)}${rows(l)}<div class="fail">${l.fail} failed</div><div class="hr"></div>${val(l)}</div>`}
+function tiles(l){let t='';const r=rnd(l.seq);l.counts.forEach((c,i)=>{for(let k=0;k<c;k++){const f=r()<l.fail/l.total;t+=`<i style="${f?`box-shadow:inset 0 0 0 1.5px ${COL[i]};opacity:.75`:`background:${COL[i]}`}"></i>`}});return '<div class="tiles">'+t+'</div>'}
+function cardB(l,i){return `<div class="card ${i===0?'live':''} ${i===3?'dim':''}">${head(l,i)}<div class="ago" style="margin-top:6px">${l.total} transactions, ${l.fail} failed</div>${tiles(l)}<div class="legend">${l.counts.map((c,k)=>`<span style="--c:${COL[k]}">${TYPES[k]} ${c}</span>`).join('')}</div><div class="hr"></div>${val(l)}</div>`}
+document.getElementById('a').innerHTML='<span class="nav">‹</span>'+L.slice(0,4).map(cardA).join('')+'<span class="nav">›</span>';
+document.getElementById('b').innerHTML='<span class="nav">‹</span>'+L.slice(0,4).map(cardB).join('')+'<span class="nav">›</span>';
+const max=Math.max(...L.map(l=>l.total));const sel=5;
+const film=L.slice().reverse().map((l,ri)=>{const i=L.length-1-ri;return `<div class="col ${i===sel?'sel':''}" style="height:${l.total/max*100}%">`+l.counts.map((c,k)=>`<i style="display:block;flex:${c};background:${COL[k]}"></i>`).join('')+'</div>'}).join('');
+const axis=L.slice().reverse().map((l,ri)=>{const i=L.length-1-ri;return `<span>${i%4===0?String(l.seq).slice(-3):''}</span>`}).join('');
+const s=L[sel];
+document.getElementById('c').innerHTML=`<div class="film">${film}</div><div class="axis">${axis}</div>
+<div class="detail"><div><h4>Ledger</h4><div class="seq" style="font-size:20px">${fmt(s.seq)}</div><div class="ago">${s.ago} · closed 13:42:07</div><div class="big">${s.total}<small>transactions</small></div><div class="fail">${s.fail} failed</div></div>
+<div><h4>By type</h4>${bar(s)}${rows(s)}</div><div><h4>Value moved</h4>${val(s)}</div></div>
+<div class="note">New ledgers slide in from the right; arrow keys or a click move the selection; the bar height is the transaction count.</div>`;
+function pick(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));if(typeof toggleSelect==='function'){toggleSelect(el)}el.classList.add('selected')}
+</script>
+</body>
+</html>

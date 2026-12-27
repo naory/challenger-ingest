@@ -39,6 +39,13 @@ of the last 7 days, newest first, whatever the window. They say what happened, n
 Each withdrawal and price drop also gets its pool looked up an hour, a day and a week later, and
 `outcomes` gives the median price change since, over every event stored. Pools emptied by then are
 counted apart, and those whose state then is not known, because ledgers were missed, are left out.
+The Explorer tab reads `/api/explorer?before=<seq>&limit=<n>` (the newest ledgers without `before`;
+`limit` is 12 by default and 48 at most): one card per ledger, newest first, with a tile per
+transaction coloured by type, the counts by type, and the value paid and traded from `--value-db`.
+It is built from the stored rows when asked for, so the breakdown reaches back as far as the
+per-transaction rows do: `--keep-days` and `--types` shorten it, and an older ledger shows its
+count and value only. A ledger that was missed shows as "Not recorded", and one filled by backfill
+has no value. `#explorer/<seq>` in the address opens the tab on that ledger.
 A client that reconnects with `Last-Event-ID` gets up to 256 missed ledgers replayed; further
 behind, the stream opens with `resync` and the page reloads its snapshot.
 

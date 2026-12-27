@@ -2,6 +2,7 @@ mod batch;
 mod bots;
 mod db;
 mod events;
+mod explorer;
 mod http;
 mod model;
 mod route;
@@ -38,6 +39,8 @@ pub struct AppState {
     /// The Events tab's source. `new` points it beside the ingest database; `serve_on` replaces
     /// it with `--events-db`.
     pub unusual: unusual::UnusualApi,
+    /// The Explorer tab's source: the ingest database, and `--value-db` for each ledger's value.
+    pub explorer: explorer::ExplorerApi,
     /// Extra health detail reported under `stages` by `/healthz`.
     pub health: Option<HealthHook>,
 }
@@ -57,6 +60,7 @@ impl AppState {
                 &db_path.with_file_name("batch.sqlite"),
             ),
             unusual: unusual::UnusualApi::new(&db_path.with_file_name("events.sqlite")),
+            explorer: explorer::ExplorerApi::new(&db_path.with_file_name("value.sqlite")),
             health: None,
         })
     }
@@ -113,6 +117,7 @@ pub async fn serve_on(
     state.health = health;
     state.batch = batch::BatchApi::new(&args.batch_db);
     state.value = value::ValueApi::new(&args.value_db);
+    state.explorer = explorer::ExplorerApi::new(&args.value_db);
     state.route = route::RouteApi::new(&args.route_db);
     state.bots = bots::BotsApi::new(&args.route_db, &args.batch_db);
     state.unusual = unusual::UnusualApi::new(&args.events_db);

@@ -1,0 +1,583 @@
+{
+ "newest": 109273601,
+ "oldest": 109268601,
+ "oldest_with_txs": 109270601,
+ "value_running": true,
+ "xrp_price": 2.31,
+ "ledgers": [
+  {
+   "seq": 109273601,
+   "close_time": 1798376277,
+   "source": "light",
+   "tx_count": 160,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 62,
+     "failed": 13
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 32,
+     "failed": 8
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 9,
+     "failed": 3
+    },
+    {
+     "type": "TrustSet",
+     "ok": 10,
+     "failed": 2
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 7,
+     "failed": 0
+    },
+    {
+     "type": "AccountSet",
+     "ok": 5,
+     "failed": 2
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 4,
+     "failed": 0
+    },
+    {
+     "type": "Batch",
+     "ok": 2,
+     "failed": 1
+    }
+   ],
+   "tiles": "0b1b1a0a0a0b1a0a1a1a5b4a0b0a0a1a1b0a2a0a1a3a0a1a2a7b1a0a0a2a4a2a1a3a1a0a1a3a0a0a0b0a0a0a0a1a3a0a0a5b0a0a1a0a0a5a1a2b4a4a0a0a0b0b0b0b0a0a1b0a0b3a1a0b0a3b0a1b1c1a4a0a0a1a0a3a3a3a0a0c0a0a5a6a5a0a0a1a3a1a0a6a2a0a0a5a0a2b0b4a0a7a0a0c5a1a1a3a0a0a0a0a0a1a1a1a1c1b0a0a2a0a1a0a0a2a1a6a1a1a1a1a2a6a1a3b0a0a0a2a0a1b4a0a0a7a0a1a0a2c",
+   "value": {
+    "paid_xrp_drops": 290482000000,
+    "paid_rlusd": 396.41,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 7514000000,
+    "traded_rlusd": 5.42,
+    "traded_unpriced": 0,
+    "paid_usd": 671409.83,
+    "traded_usd": 17362.76
+   }
+  },
+  {
+   "seq": 109273600,
+   "close_time": 1798376273,
+   "source": "light",
+   "tx_count": 420,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 148,
+     "failed": 36
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 79,
+     "failed": 24
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 38,
+     "failed": 8
+    },
+    {
+     "type": "TrustSet",
+     "ok": 19,
+     "failed": 8
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 15,
+     "failed": 6
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 17,
+     "failed": 3
+    },
+    {
+     "type": "AccountSet",
+     "ok": 8,
+     "failed": 3
+    },
+    {
+     "type": "Batch",
+     "ok": 6,
+     "failed": 2
+    }
+   ],
+   "tiles": "1a6b4a5b0a0a3a2a0a1a0a3b5a0b0a0a0c7a4a0a4a0b4a1a1a0a7c0a6a0a1a1a5a0a0b5a0a7a0a5a0a0a6a2b0a0a0a0c5a0a0a1a2b3b1a0a0a3b5a1a2a0a0a2a1a1a2a3c2a2a1b0a6a1b0a0a1b4a0a2a3a0a0a1a0a0b1b1a1a1b1a6b0a2a1a7a0b1a0a7a0a4b0a0a1a0b0a5a0a2a2a0b0a0a4b0a0b0a0a2a0b1a0a1a2a1c2a5a0b4a1b5a4a0a0a2a0a1a0a0a3a1a2a1a0a0a3a0a0a0a2a1a2a2a0a0a1a3a0a2a6a0a4a1a2a0a0a2a5b2c0a0a6a1a2b0a0a2c1a0a3a1a0a1b0a1b0a0a2a0a0a3b1a2b1a5b1a5a4b1a0c1a2b1a0b0b0a1a0a3a1b0b1a1a0a0a0a0a1a2a1a1a0a3b0b1a0a0a2a0a1a4b3b2a2a4a0a0a0a0a5a2a1a0a1a1b1b0a0a7a0b1a0a2a2a0a0a1b0a4b0a0a1b1c0a0a0a0b1a0b1b1a1c1a0c0b7c2a3a0a1b0a1a3a0a1a0a1a0a5a0a3a0a4a0b0a0a0b0a0a4a0a0b0a2a3a3b4a1a0a2a1a1a0a1b4b0b6a0a3a1a0a3a1a0a0a0c7a1a3a3a0a0a1a0b4a2b2a1a0b1a0b5a3a2a0a1a0a5a0a1a1a0b0a0a0a0a0a6a1a5a1a2a0a0a0a1a0a0a5a5a2a0a1a0a1b0a0a1a0b0a0c3a1b0a0a6b3a1a1a1b0b0b0a0a1b1a1a1a1b1a2a1a1a0a0a0a0a4a0b1a2a6a4a0a0a3a0a0a1a",
+   "value": {
+    "paid_xrp_drops": 281205000000,
+    "paid_rlusd": 424.93,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 7692000000,
+    "traded_rlusd": 159.19,
+    "traded_unpriced": 0,
+    "paid_usd": 650008.48,
+    "traded_usd": 17927.71
+   }
+  },
+  {
+   "seq": 109273599,
+   "close_time": 1798376269,
+   "source": "light",
+   "tx_count": 1,
+   "complete": true,
+   "types": [
+    {
+     "type": "AMMDeposit",
+     "ok": 1,
+     "failed": 0
+    }
+   ],
+   "tiles": "0a",
+   "value": {
+    "paid_xrp_drops": 122594000000,
+    "paid_rlusd": 710.28,
+    "paid_unpriced": 3,
+    "traded_xrp_drops": 5042000000,
+    "traded_rlusd": 117.47,
+    "traded_unpriced": 0,
+    "paid_usd": 283902.42,
+    "traded_usd": 11764.49
+   }
+  },
+  {
+   "seq": 109273598,
+   "close_time": 1798376265,
+   "source": "light",
+   "tx_count": 96,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 40,
+     "failed": 8
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 16,
+     "failed": 1
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 16,
+     "failed": 0
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 2,
+     "failed": 3
+    },
+    {
+     "type": "TrustSet",
+     "ok": 4,
+     "failed": 1
+    },
+    {
+     "type": "AccountSet",
+     "ok": 2,
+     "failed": 0
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 2,
+     "failed": 0
+    },
+    {
+     "type": "Batch",
+     "ok": 1,
+     "failed": 0
+    }
+   ],
+   "tiles": "0a0c0a0b0b2a2a0a0a4a0a6a0a0c4a1a1a0b2a0a0a0a0a5a4a0a1a0a1a3b4b0a2a0a1a0a0a0a0a2a0a0a2a1a0a3b3c0a3a0a0a1a2a0a0a1a0a2a0a3a0a2a0b0a1b0b5a0a0a7a2a0a0a0c0a2a1a0a0a6a1a1a2a2a4a1a0a0a2a1a1a1a2a0a2a1a",
+   "value": {
+    "paid_xrp_drops": 20000000000,
+    "paid_rlusd": 489.02,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 4116000000,
+    "traded_rlusd": 48.25,
+    "traded_unpriced": 0,
+    "paid_usd": 46689.02,
+    "traded_usd": 9556.21
+   }
+  },
+  {
+   "seq": 109273597,
+   "gap": true
+  },
+  {
+   "seq": 109273596,
+   "close_time": 1798376257,
+   "source": "light",
+   "tx_count": 131,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 33,
+     "failed": 11
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 30,
+     "failed": 5
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 17,
+     "failed": 6
+    },
+    {
+     "type": "TrustSet",
+     "ok": 7,
+     "failed": 2
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 5,
+     "failed": 2
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 5,
+     "failed": 1
+    },
+    {
+     "type": "AccountSet",
+     "ok": 4,
+     "failed": 1
+    },
+    {
+     "type": "Batch",
+     "ok": 2,
+     "failed": 0
+    }
+   ],
+   "tiles": "1b1a2a1a1a5a2a2b7a0a0c1a2a0a2a1a3a0b2a1a1a6a1a3a0a0a0a0a0a0c2a0a1a1a0a3b3a2b3a0c6a0b0a2a0a2b4a2a4a3b2a2a4a0a0a0a0a1a4c3a1a3a1a0a1c1a5a7a1a0a1a4a1a2a1a1a0a0a0a6a2a0a1a2b2a1b0c0a1a2a1a1a1a0a1a0b0a5a0a2a0a1a1a5b1c0a1a1c0a5a1a0a0b0c2b6b4b0a0a0b2a3a0a2a5a6a0c1a0a2b4a",
+   "value": {
+    "paid_xrp_drops": 31342000000,
+    "paid_rlusd": 330.81,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 5181000000,
+    "traded_rlusd": 172.49,
+    "traded_unpriced": 0,
+    "paid_usd": 72730.83,
+    "traded_usd": 12140.6
+   }
+  },
+  {
+   "seq": 109273595,
+   "close_time": 1798376253,
+   "source": "light",
+   "tx_count": 88,
+   "complete": false,
+   "types": [],
+   "tiles": "",
+   "value": {
+    "paid_xrp_drops": 178143000000,
+    "paid_rlusd": 740.75,
+    "paid_unpriced": 3,
+    "traded_xrp_drops": 5284000000,
+    "traded_rlusd": 143.26,
+    "traded_unpriced": 0,
+    "paid_usd": 412251.08,
+    "traded_usd": 12349.3
+   }
+  },
+  {
+   "seq": 109273594,
+   "close_time": 1798376249,
+   "source": "backfill",
+   "tx_count": 140,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 50,
+     "failed": 12
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 33,
+     "failed": 4
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 11,
+     "failed": 2
+    },
+    {
+     "type": "TrustSet",
+     "ok": 5,
+     "failed": 3
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 6,
+     "failed": 1
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 5,
+     "failed": 0
+    },
+    {
+     "type": "AccountSet",
+     "ok": 2,
+     "failed": 3
+    },
+    {
+     "type": "Batch",
+     "ok": 3,
+     "failed": 0
+    }
+   ],
+   "tiles": "0a2b1a1b1a0a0a0b1a0a1a4a3b2a1a0a0a0a6b1a1a1a4a0b0a0a1a0a3a2a0b1a0a0a1a4a0a1a0a2b1a1a0a1a0a6b0a3a2a1a0b2a0a0a0a0a1a0a2a3a1a1a0b0a1a0b5a0a1a0a0a2a1c6b0a3a3a7a0a0b2a5a0b0a0a0a0a1b7a0a1a1a3c0b0a0b0b0a4a0a4a1a4a0a2a1a0a1a5a1a0a0a6a4b6a0a5a0c1a0a1a0a1a2a1a0a1a3b5a7a1a2a0a1b0a0a0a0a2a0a",
+   "value": null
+  },
+  {
+   "seq": 109273593,
+   "close_time": 1798376245,
+   "source": "light",
+   "tx_count": 205,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 70,
+     "failed": 14
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 46,
+     "failed": 12
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 25,
+     "failed": 6
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 9,
+     "failed": 0
+    },
+    {
+     "type": "AccountSet",
+     "ok": 5,
+     "failed": 1
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 4,
+     "failed": 2
+    },
+    {
+     "type": "TrustSet",
+     "ok": 6,
+     "failed": 0
+    },
+    {
+     "type": "Batch",
+     "ok": 4,
+     "failed": 1
+    }
+   ],
+   "tiles": "1a1c2a0a1a1a0a0a1a0a3a0a3a1a1a6a1a0a1c0a0a1a0b1a2a1a2b0a0a0a0a5a4a1a0a0b1b1a2a0c2a5a0c0b2a3a1b0a0a1c0a1a1a1a1b0a0a3a0b1c0a2b0a0b1b0a1a0a7b2a1a0a0a0b0c3a0a3a1a1a1a1a1a0a0b0a2a1a0a0a1a0a0a2a7a1a1a1b2a0a2a0a0c2a2a0a0a6a0a0a6a0a1a1a5b0a2a0a1a0a0a0a0a0a1a0a1a5a0a1a2a5b2a3a1a4a0a2a5a2a1a1a4a0a2a1a2a2a2a0a6a0b2a0a0a0a0a1a2c2b1a0a1a1b1a2b4a0a2c1b3a0a4b1a0a0a7a2a2a1a1a0a0a1a2a0a0a0a4a3a0a0a0a0a0a6a0b6a7a0a1a7a1b0b1a",
+   "value": {
+    "paid_xrp_drops": 20942000000,
+    "paid_rlusd": 431.46,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 7200000000,
+    "traded_rlusd": 65.48,
+    "traded_unpriced": 0,
+    "paid_usd": 48807.48,
+    "traded_usd": 16697.48
+   }
+  },
+  {
+   "seq": 109273592,
+   "close_time": 1798376241,
+   "source": "light",
+   "tx_count": 64,
+   "complete": true,
+   "types": [
+    {
+     "type": "OfferCreate",
+     "ok": 21,
+     "failed": 3
+    },
+    {
+     "type": "Payment",
+     "ok": 19,
+     "failed": 4
+    },
+    {
+     "type": "TrustSet",
+     "ok": 3,
+     "failed": 2
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 2,
+     "failed": 2
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 3,
+     "failed": 1
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 3,
+     "failed": 0
+    },
+    {
+     "type": "AccountSet",
+     "ok": 1,
+     "failed": 0
+    }
+   ],
+   "tiles": "1a2a0a0a0a0a2a1a0a1b1a0a5a6a0a1a0a0a0a1a3c1a0b0a0a0a1b1a0b3a1a1a0a0b0a1a1a3a4a1a4b2a1a0a1a1a1c0a1a0a0a0a3b4a4a2b1a5a1a1a2b5a1b0a",
+   "value": {
+    "paid_xrp_drops": 230623000000,
+    "paid_rlusd": 712.06,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 1860000000,
+    "traded_rlusd": 146.41,
+    "traded_unpriced": 0,
+    "paid_usd": 533451.19,
+    "traded_usd": 4443.01
+   }
+  },
+  {
+   "seq": 109273591,
+   "close_time": 1798376237,
+   "source": "light",
+   "tx_count": 118,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 46,
+     "failed": 13
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 25,
+     "failed": 3
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 9,
+     "failed": 1
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 6,
+     "failed": 3
+    },
+    {
+     "type": "AccountSet",
+     "ok": 3,
+     "failed": 0
+    },
+    {
+     "type": "Batch",
+     "ok": 2,
+     "failed": 1
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 1,
+     "failed": 2
+    },
+    {
+     "type": "TrustSet",
+     "ok": 2,
+     "failed": 1
+    }
+   ],
+   "tiles": "7b1a2a0a1a7a0a0a3a0b7a0a0a0a1b0a3a0b0a1a0c1a0a5b0a0a1a1a4a0a2a2a1a0a3a2a2a1a0a0b0a5a0a0a0c3a1a0b0a0a1a0a1b0a5a2a3b1a0a0b0a0a0a3a0a4a0a3a0b1a1a0a2a0a0b1b1a1a0a0a1a0a2a0b0a0a1a1a1a0a0a2a0a4a0a6b0a1a0a0a0c0b1a0a0b0a6b0a0a1a0a1a3b2b1a3b1a6a",
+   "value": {
+    "paid_xrp_drops": 117484000000,
+    "paid_rlusd": 226.74,
+    "paid_unpriced": 0,
+    "traded_xrp_drops": 503000000,
+    "traded_rlusd": 78.7,
+    "traded_unpriced": 0,
+    "paid_usd": 271614.78,
+    "traded_usd": 1240.63
+   }
+  },
+  {
+   "seq": 109273590,
+   "close_time": 1798376233,
+   "source": "light",
+   "tx_count": 173,
+   "complete": true,
+   "types": [
+    {
+     "type": "Payment",
+     "ok": 61,
+     "failed": 10
+    },
+    {
+     "type": "OfferCreate",
+     "ok": 35,
+     "failed": 8
+    },
+    {
+     "type": "OfferCancel",
+     "ok": 15,
+     "failed": 6
+    },
+    {
+     "type": "AccountSet",
+     "ok": 9,
+     "failed": 3
+    },
+    {
+     "type": "NFTokenMint",
+     "ok": 8,
+     "failed": 1
+    },
+    {
+     "type": "TrustSet",
+     "ok": 6,
+     "failed": 1
+    },
+    {
+     "type": "AMMDeposit",
+     "ok": 4,
+     "failed": 2
+    },
+    {
+     "type": "Batch",
+     "ok": 2,
+     "failed": 2
+    }
+   ],
+   "tiles": "0a0a0a1a2a4a3b0b0a0a1a0b2a2b2a1b4a5b4b0a0a1a1a1a0a1a1c0a1a2b6b0a3a0a1a1a1a3b3a3a0a0a3b0a3a0b1a0a7a0a1a0a6a6a0a7a2a5a0a0a0a2a1a1a1a0a0a2a0b3a1a0a1a2a5a0a1a0a0a0a2b1b4a1a0a6a0a0a1a0a0a1b1a0a0b1a1a5a1c0a0a4a0a1a0b3a2a2a0a3a1a0a0a3a1b0a0a0a4a2b1a2a7b0a0a0a0a4a0a1b5a0a5a1a0a6a2a0a0a0b7b1a0a1a0a2a0a1a0b0a4a2b4a1a1a0b3a0a1a0a1a2a0b6b0a5a0a2b0a2a1b2a1a",
+   "value": {
+    "paid_xrp_drops": 105711000000,
+    "paid_rlusd": 855.78,
+    "paid_unpriced": 3,
+    "traded_xrp_drops": 1499000000,
+    "traded_rlusd": 124.41,
+    "traded_unpriced": 0,
+    "paid_usd": 245048.19,
+    "traded_usd": 3587.1
+   }
+  }
+ ]
+}

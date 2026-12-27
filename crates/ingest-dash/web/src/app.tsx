@@ -10,6 +10,8 @@ import { Boot } from './boot/Boot';
 import { BotsTab } from './bots/BotsTab';
 import { startBotsPolling } from './bots/store';
 import { EventsTab } from './events/EventsTab';
+import { ExplorerTab } from './explorer/ExplorerTab';
+import { startExplorer } from './explorer/store';
 import { startUnusualPolling } from './events/store';
 import { Heartbeat } from './heartbeat/Heartbeat';
 import { reducedMotion } from './motion';
@@ -20,7 +22,7 @@ import { WhyTrust } from './trust/WhyTrust';
 import { startValueSeriesPolling } from './value/store';
 import { ValueTab } from './value/ValueTab';
 
-const TABS: [Tab, string][] = [['activity', 'Activity'], ['batch', 'Batch'], ['value', 'Value'], ['swaps', 'Swaps'], ['bots', 'Bots'], ['events', 'Events']];
+const TABS: [Tab, string][] = [['activity', 'Activity'], ['batch', 'Batch'], ['value', 'Value'], ['swaps', 'Swaps'], ['bots', 'Bots'], ['events', 'Events'], ['explorer', 'Explorer']];
 
 /** Arrow keys move between tabs (roving tabindex), selecting and focusing the next one. */
 function onTabKey(e: KeyboardEvent) {
@@ -56,6 +58,8 @@ export function App() {
   useEffect(() => (tab === 'bots' ? startBotsPolling() : undefined), [tab]);
   // The Events tab polls only while it is selected (and the page is visible).
   useEffect(() => (tab === 'events' ? startUnusualPolling() : undefined), [tab]);
+  // The Explorer tab loads only while it is selected (and the page is visible).
+  useEffect(() => (tab === 'explorer' ? startExplorer() : undefined), [tab]);
   // The in-app switch also stops CSS animations (the OS flag is handled by media queries).
   useEffect(() => {
     document.documentElement.dataset.motion = reducedMotion.value ? 'reduced' : 'full';
@@ -74,8 +78,8 @@ export function App() {
         </div>
         <div class="bar-right">
           <button type="button" class="btn trust-btn" ref={trustBtn} onClick={() => setTrust(true)}>Why trust?</button>
-          {/* Events always show the last 7 days. */}
-          {tab === 'events' ? null : (
+          {/* Events always show the last 7 days; the Explorer shows ledgers, not a window. */}
+          {tab === 'events' || tab === 'explorer' ? null : (
             <div class="seg" role="group" aria-label="Time window">
               {WINDOWS.map((w) => (
                 <button key={w} aria-pressed={windowSel.value === w} onClick={() => selectWindow(w)}>
@@ -98,6 +102,8 @@ export function App() {
             <BotsTab />
           ) : tab === 'events' ? (
             <EventsTab />
+          ) : tab === 'explorer' ? (
+            <ExplorerTab />
           ) : s && s.tip ? (
             <>
               <StatRow />

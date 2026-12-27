@@ -37,6 +37,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/route", get(api_route))
         .route("/api/bots", get(api_bots))
         .route("/api/unusual", get(api_unusual))
+        .route("/api/explorer", get(api_explorer))
         .route("/api/value", get(api_value))
         .route("/api/value/series", get(api_value_series))
         .route("/api/value/tokens", get(api_value_tokens))
@@ -163,6 +164,42 @@ async fn api_bots(
         state.bots.body(&state.pool, w, now)
     })
     .await
+}
+
+/// `GET /api/explorer?before=<seq>&limit=<n>`: one page of ledgers for the Explorer tab, the
+/// newest when `before` is absent. Without `value.sqlite` the cards have no value.
+async fn api_explorer(
+    State(state): State<Arc<AppState>>,
+    Query(q): Query<HashMap<String, String>>,
+) -> Response {
+    let number = |key: &str| q.get(key).map(|v| v.parse::<i64>()).transpose();
+    let (Ok(before), Ok(limit)) = (number("before"), number("limit")) else {
+        return json_error(
+            StatusCode::BAD_REQUEST,
+            "before and limit must be whole numbers",
+        );
+    };
+    let limit = limit.unwrap_or(crate::explorer::DEFAULT_LIMIT);
+    let res =
+        tokio::task::spawn_blocking(move || state.explorer.body(&state.pool, before, limit)).await;
+    match res {
+        Ok(Ok(body)) => (
+            [
+                (header::CONTENT_TYPE, "application/json"),
+                (header::CACHE_CONTROL, "no-cache"),
+            ],
+            body,
+        )
+            .into_response(),
+        Ok(Err(e)) => {
+            log::error!("explorer: {e:#}");
+            json_error(StatusCode::SERVICE_UNAVAILABLE, DB_UNAVAILABLE)
+        }
+        Err(e) => {
+            log::error!("explorer: {e}");
+            json_error(StatusCode::INTERNAL_SERVER_ERROR, INTERNAL_ERROR)
+        }
+    }
 }
 
 /// `GET /api/unusual`: the last week's unusual events. A missing or foreign `events.sqlite` is a
@@ -421,6 +458,63 @@ mod tests {
     async fn json(r: Response) -> serde_json::Value {
         let body = r.into_body().collect().await.unwrap().to_bytes();
         serde_json::from_slice(&body).unwrap()
+    }
+
+    #[tokio::test]
+    async fn explorer_returns_a_page() {
+        let (_d, p) = temp_db(&[(5, 60), (6, 64), (7, 68)]);
+        let r = get_req(app(&p), "/api/explorer?limit=2").await;
+        assert_eq!(r.status(), 200);
+        assert!(h(&r, "content-type").starts_with("application/json"));
+        assert_eq!(h(&r, "cache-control"), "no-cache");
+        let v = json(r).await;
+        assert_eq!(v["newest"], 7);
+        assert_eq!(v["ledgers"].as_array().unwrap().len(), 2);
+        let v = json(get_req(app(&p), "/api/explorer?before=7").await).await;
+        assert_eq!(v["ledgers"][0]["seq"], 6);
+        // No `limit` means the default.
+        let v = json(get_req(app(&p), "/api/explorer").await).await;
+        assert_eq!(v["ledgers"].as_array().unwrap().len(), 3);
+    }
+
+    #[tokio::test]
+    async fn explorer_rejects_a_bad_number() {
+        let (_d, p) = temp_db(&[(5, 60)]);
+        for uri in [
+            "/api/explorer?before=abc",
+            "/api/explorer?limit=x",
+            "/api/explorer?limit=1.5",
+            "/api/explorer?before=",
+        ] {
+            let r = get_req(app(&p), uri).await;
+            assert_eq!(r.status(), 400, "{uri}");
+            let v = json(r).await;
+            assert_eq!(v["error"], "before and limit must be whole numbers");
+        }
+    }
+
+    #[tokio::test]
+    async fn explorer_works_without_a_value_database() {
+        let (_d, p) = temp_db(&[(5, 60)]);
+        let v = json(get_req(app(&p), "/api/explorer").await).await;
+        assert_eq!(v["value_running"], false);
+        assert!(v["ledgers"][0]["value"].is_null());
+    }
+
+    #[tokio::test]
+    async fn explorer_reads_value_from_the_value_database() {
+        let (_d, p) = temp_db(&[(5, 60)]);
+        let value = ingest_value::db::open(&p.with_file_name("value.sqlite")).unwrap();
+        value
+            .execute(
+                "INSERT INTO ledgers VALUES (5, 60, 0, 2.5, 0, 0, 0.0, 0)",
+                [],
+            )
+            .unwrap();
+        drop(value);
+        let v = json(get_req(app(&p), "/api/explorer").await).await;
+        assert_eq!(v["value_running"], true);
+        assert_eq!(v["ledgers"][0]["value"]["paid_usd"], 2.5);
     }
 
     #[tokio::test]

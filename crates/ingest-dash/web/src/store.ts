@@ -6,15 +6,22 @@ import {
 
 export const snapshot = signal<Snapshot | null>(null);
 export const windowSel = signal<Window>('1h');
-export type Tab = 'activity' | 'batch' | 'value' | 'swaps' | 'bots' | 'events';
-/** The selected tab; `#batch`, `#value`, `#swaps`, `#bots` or `#events` in the URL selects that tab, anything else Activity. */
+export type Tab = 'activity' | 'batch' | 'value' | 'swaps' | 'bots' | 'events' | 'explorer';
+/** The selected tab; `#batch`, `#value`, `#swaps`, `#bots`, `#events` or `#explorer` in the URL selects that tab, anything else Activity. */
 export const tabSel = signal<Tab>('activity');
-export const tabFromHash = (hash: string): Tab => (hash === '#batch' ? 'batch' : hash === '#value' ? 'value' : hash === '#swaps' ? 'swaps' : hash === '#bots' ? 'bots' : hash === '#events' ? 'events' : 'activity');
+export const tabFromHash = (hash: string): Tab => (hash === '#batch' ? 'batch' : hash === '#value' ? 'value' : hash === '#swaps' ? 'swaps' : hash === '#bots' ? 'bots' : hash === '#events' ? 'events' : hash === '#explorer' || hash.startsWith('#explorer/') ? 'explorer' : 'activity');
+/** The ledger in `#explorer/<seq>`, or `null`: the Explorer tab's leading card. */
+export function explorerSeqFromHash(hash: string): number | null {
+  const m = /^#explorer\/([1-9]\d{0,14})$/.exec(hash);
+  return m ? Number(m[1]) : null;
+}
+/** The newest ledger or gap the event stream reported; 0 before the first. */
+export const lastLedgerSeq = signal(0);
 
 /** Selects a tab and mirrors it in the URL hash (empty for Activity). */
 export function selectTab(t: Tab): void {
   tabSel.value = t;
-  if (t !== 'activity') { if (location.hash !== `#${t}`) location.hash = t; }
+  if (t !== 'activity') { if (tabFromHash(location.hash) !== t) location.hash = t; }
   else if (location.hash !== '') history.pushState(null, '', location.pathname + location.search);
 }
 
@@ -176,6 +183,7 @@ export function selectWindow(w: Window): void {
 export function wireEvents(): () => void {
   const close = openEvents({
     ledger(e) {
+      lastLedgerSeq.value = e.seq;
       const s = snapshot.value;
       if (!s) return;
       snapshot.value = applyLedger(s, e);
@@ -184,6 +192,7 @@ export function wireEvents(): () => void {
       else if (s.bucket_secs !== 60) scheduleRefetch();
     },
     gap(seq) {
+      lastLedgerSeq.value = seq;
       if (snapshot.value) snapshot.value = applyGap(snapshot.value, seq);
       scheduleGapRefetch();
     },

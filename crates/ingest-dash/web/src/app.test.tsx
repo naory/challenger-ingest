@@ -13,6 +13,8 @@ import tokensFixture from './__fixtures__/value-tokens-1h.json';
 import routeFixture from './__fixtures__/route-1h.json';
 import botsFixture from './__fixtures__/bots-1h.json';
 import unusualFixture from './__fixtures__/unusual.json';
+import explorerFixture from './__fixtures__/explorer.json';
+import { resetExplorer } from './explorer/store';
 import { botsReport } from './bots/store';
 import { unusualReport } from './events/store';
 import { valueError, valueReport } from './activity/value';
@@ -29,6 +31,7 @@ beforeEach(() => {
     url.startsWith('/api/batch') ? batchFixture
       : url.startsWith('/api/bots') ? botsFixture
       : url.startsWith('/api/unusual') ? unusualFixture
+      : url.startsWith('/api/explorer') ? explorerFixture
       : url.startsWith('/api/route') ? routeFixture
       : url.startsWith('/api/value/series') ? seriesFixture
         : url.startsWith('/api/value/tokens') ? tokensFixture
@@ -42,7 +45,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup(); snapshot.value = null; streamUp.value = false; batchReport.value = null; routeReport.value = null; botsReport.value = null; unusualReport.value = null; tabSel.value = 'activity'; windowSel.value = '1h';
   valueReport.value = null; valueError.value = null; valueSeries.value = null; valueSeriesError.value = null;
-  valueTokens.value = null; valueTokensError.value = null;
+  valueTokens.value = null; valueTokensError.value = null; resetExplorer();
   history.replaceState(null, '', '/'); vi.useRealTimers(); vi.unstubAllGlobals();
 });
 const calls = (f: (u: string) => boolean) => (fetch as unknown as { mock: { calls: [string][] } }).mock.calls.filter(([u]) => f(u));
@@ -141,11 +144,11 @@ describe('App', () => {
     expect(selected(getByRole, 'Value')).toBe(true);
   });
 
-  it('arrow keys cycle the six tabs', async () => {
+  it('arrow keys cycle the seven tabs', async () => {
     const { getByRole } = render(<App />);
     await flush();
     const order = [...document.querySelectorAll('[role="tab"]')].map((t) => t.textContent);
-    expect(order).toEqual(['Activity', 'Batch', 'Value', 'Swaps', 'Bots', 'Events']);
+    expect(order).toEqual(['Activity', 'Batch', 'Value', 'Swaps', 'Bots', 'Events', 'Explorer']);
     fireEvent.keyDown(getByRole('tab', { name: 'Activity' }), { key: 'ArrowRight' });
     expect(selected(getByRole, 'Batch')).toBe(true);
     fireEvent.keyDown(getByRole('tab', { name: 'Batch' }), { key: 'ArrowRight' });
@@ -158,8 +161,13 @@ describe('App', () => {
     fireEvent.keyDown(getByRole('tab', { name: 'Bots' }), { key: 'ArrowRight' });
     expect(selected(getByRole, 'Events')).toBe(true);
     fireEvent.keyDown(getByRole('tab', { name: 'Events' }), { key: 'ArrowRight' });
+    expect(selected(getByRole, 'Explorer')).toBe(true);
+    expect(location.hash).toBe('#explorer');
+    fireEvent.keyDown(getByRole('tab', { name: 'Explorer' }), { key: 'ArrowRight' });
     expect(selected(getByRole, 'Activity')).toBe(true);
     fireEvent.keyDown(getByRole('tab', { name: 'Activity' }), { key: 'ArrowLeft' });
+    expect(selected(getByRole, 'Explorer')).toBe(true);
+    fireEvent.keyDown(getByRole('tab', { name: 'Explorer' }), { key: 'ArrowLeft' });
     expect(selected(getByRole, 'Events')).toBe(true);
     expect(location.hash).toBe('#events');
   });
@@ -284,5 +292,25 @@ describe('App', () => {
     expect(windowSel.value).toBe('6h');
     expect(getByRole('button', { name: '6h' }).getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(getByRole('tab', { name: 'Value' }));
+  });
+
+  it('explorer_tab_loads_only_while_selected_and_has_no_time_window', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(T0 * 1000);
+    const explorerCalls = () => calls((u) => u.startsWith('/api/explorer'));
+    const { getByRole, queryByRole } = render(<App />);
+    await flush();
+    expect(explorerCalls()).toHaveLength(0);
+    fireEvent.click(getByRole('tab', { name: 'Explorer' }));
+    await flush();
+    expect(getByRole('tabpanel').querySelectorAll('.xc')).toHaveLength(12);
+    expect(queryByRole('group', { name: 'Time window' })).toBeNull();
+    expect(explorerCalls()).toHaveLength(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+    expect(explorerCalls()).toHaveLength(2);
+    fireEvent.click(getByRole('tab', { name: 'Batch' }));
+    await flush();
+    await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
+    expect(explorerCalls()).toHaveLength(2);
   });
 });
