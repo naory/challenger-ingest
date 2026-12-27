@@ -6,6 +6,7 @@ import { reducedMotion } from '../motion';
 import { explorerSeqFromHash } from '../store';
 import { typeColors } from './colors';
 import { LedgerCard } from './LedgerCard';
+import { PendingCard } from './PendingCard';
 import { cards, explorerError, followNewest, goTo, lead, loadNewer, loadOlder, meta, pending, setLead } from './store';
 import './explorer.css';
 
@@ -28,13 +29,23 @@ export function ExplorerTab() {
   const anchor = useRef<{ seq: number; left: number } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [goValue, setGoValue] = useState('');
-  const [entered, setEntered] = useState<number | null>(null);
+  /** The ledger that last arrived while the strip was following, idle: it and the waiting card animate. */
+  const enterSeq = useRef<number | null>(null);
   useEffect(() => startClock(), []);
 
   const list = cards.value;
   const m = meta.value;
   const at = lead.value;
   const idx = at === null ? 0 : Math.max(0, list.findIndex((c) => c.seq === at));
+
+  // Decided while drawing, so the card carries its mark from its first frame. Arrivals are only
+  // animated when nobody is scrolling and the strip follows the newest: otherwise they are added
+  // out of sight and the view must not move.
+  const first = list[0]?.seq ?? null;
+  if (first !== null && firstSeq.current !== null && first > firstSeq.current && at === null && !userScroll.current) {
+    enterSeq.current = first;
+  }
+  firstSeq.current = first;
 
   const showNote = (seq: number) => {
     setNote(`Ledger ${seq} is outside what this node recorded. Showing the nearest.`);
@@ -91,13 +102,6 @@ export function ExplorerTab() {
     anchor.current = seq === undefined || left === null ? null : { seq, left };
   }, [at, list]);
 
-  // A new ledger slides in while the strip follows the newest.
-  useEffect(() => {
-    const first = list[0]?.seq ?? null;
-    if (at === null && first !== null && firstSeq.current !== null && first === firstSeq.current + 1) setEntered(first);
-    firstSeq.current = first;
-  }, [list]);
-
   const step = async (dir: 1 | -1) => {
     if (dir === 1) {
       const next = list[idx + 1];
@@ -131,6 +135,11 @@ export function ExplorerTab() {
     for (const c of el.querySelectorAll<HTMLElement>('.xc')) {
       const d = Math.abs(c.offsetLeft - el.offsetLeft - el.scrollLeft);
       if (best === null || d < Math.abs(best.offsetLeft - el.offsetLeft - el.scrollLeft)) best = c;
+    }
+    if (best?.classList.contains('xc-pending')) {
+      // Back at the front: follow the newest again.
+      if (lead.peek() !== null) { fromScroll.current = true; setLead(null); }
+      return;
     }
     const seq = Number(best?.dataset.seq);
     const held = cards.peek();
@@ -216,8 +225,11 @@ export function ExplorerTab() {
       {explorerError.value ? <p class="xp-err" role="alert">Could not refresh: {explorerError.value}</p> : null}
       <div class="xs" ref={strip} role="region" aria-label="Ledgers" tabIndex={0} onKeyDown={onKey} onScroll={onScroll}
         onPointerDown={onUser} onTouchStart={onUser} onWheel={onUser}>
+        {list[0]!.seq === m.newest
+          ? <PendingCard key={`next-${m.newest + 1}`} seq={m.newest + 1} enter={enterSeq.current === m.newest} />
+          : null}
         {list.map((c) => (
-          <LedgerCard key={c.seq} card={c} live={c.seq === m.newest} enter={c.seq === entered} colors={colors.current}
+          <LedgerCard key={c.seq} card={c} live={c.seq === m.newest} enter={c.seq === enterSeq.current} colors={colors.current}
             usdMax={usdMax} valueRunning={m.value_running} />
         ))}
       </div>

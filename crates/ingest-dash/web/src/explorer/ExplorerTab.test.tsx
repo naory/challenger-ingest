@@ -52,14 +52,14 @@ async function mount() {
   await flush();
   return r;
 }
-const seqs = (c: Element) => [...c.querySelectorAll('.xc')].map((e) => Number(e.getAttribute('data-seq')));
+const seqs = (c: Element) => [...c.querySelectorAll('.xc[data-seq]')].map((e) => Number(e.getAttribute('data-seq')));
 
 describe('ExplorerTab', () => {
   it('shows one card per ledger, newest first, with the newest marked live', async () => {
     const { container } = await mount();
     expect(seqs(container)).toEqual(fixture.ledgers.map((l) => l.seq));
     expect(container.querySelectorAll('.xc.live')).toHaveLength(1);
-    expect(container.querySelector('.xc')!.classList.contains('live')).toBe(true);
+    expect(container.querySelector('.xc[data-seq]')!.classList.contains('live')).toBe(true);
     expect(container.querySelectorAll('.xc.gap')).toHaveLength(1);
   });
 
@@ -191,10 +191,10 @@ describe('ExplorerTab', () => {
     const strip = stripOf(r);
     fireEvent.keyDown(strip, { key: 'ArrowRight' });
     await flush();
-    expect(strip.scrollLeft).toBe(CARD);
+    expect(strip.scrollLeft).toBe(2 * CARD);
     await arrive(2);
     expect(lead.value).toBe(top - 1);
-    expect(strip.scrollLeft).toBe(3 * CARD);
+    expect(strip.scrollLeft).toBe(4 * CARD);
   });
 
   it('does not pull the strip back when a ledger arrives in the middle of a swipe', async () => {
@@ -219,11 +219,11 @@ describe('ExplorerTab', () => {
     const strip = stripOf(r);
     Object.defineProperty(strip, 'clientWidth', { configurable: true, value: 1000 });
     fireEvent.touchStart(strip);
-    strip.scrollLeft = CARD + 40;
+    strip.scrollLeft = 2 * CARD + 40;
     fireEvent.scroll(strip);
     await act(async () => { await new Promise((res) => setTimeout(res, 200)); });
     expect(lead.value).toBe(top - 1);
-    expect(strip.scrollLeft).toBe(CARD + 40);
+    expect(strip.scrollLeft).toBe(2 * CARD + 40);
     expect(location.hash).toBe(`#explorer/${top - 1}`);
   });
 
@@ -247,9 +247,9 @@ describe('ExplorerTab', () => {
     const { container } = await mount();
     const first = fixture.ledgers[0] as { close_time: number };
     await act(async () => { now.value = (first.close_time + 7) * 1000; });
-    expect(container.querySelector('.xc-ago')!.textContent).toBe('~7 s ago');
+    expect(container.querySelector('.xc[data-seq] .xc-ago')!.textContent).toBe('~7 s ago');
     await act(async () => { now.value = (first.close_time + 9) * 1000; });
-    expect(container.querySelector('.xc-ago')!.textContent).toBe('~9 s ago');
+    expect(container.querySelector('.xc[data-seq] .xc-ago')!.textContent).toBe('~9 s ago');
   });
 
   it('shows a failed refresh without losing the cards', async () => {
@@ -258,5 +258,71 @@ describe('ExplorerTab', () => {
     await act(async () => { await loadNewest(); });
     expect(seqs(container)).toHaveLength(12);
     expect(container.querySelector('.xp-err')!.textContent).toContain('503');
+  });
+
+  describe('the next ledger', () => {
+    it('waits at the front with the XRP mark while the strip reaches the newest ledger', async () => {
+      const { container } = await mount();
+      const first = container.querySelector('.xs')!.firstElementChild!;
+      expect(first.classList.contains('xc-pending')).toBe(true);
+      expect(first.getAttribute('aria-label')).toBe(`Waiting for ledger ${(top + 1).toLocaleString('en-US')}`);
+      expect(first.querySelector('svg.xrp-mark')).not.toBeNull();
+      expect(first.querySelector('svg.xrp-mark')!.getAttribute('aria-hidden')).toBe('true');
+      expect(container.querySelectorAll('.xc-pending')).toHaveLength(1);
+    });
+
+    it('is not shown when the cards held do not reach the newest ledger', async () => {
+      const { container } = await mount();
+      await act(async () => { cards.value = cards.value.slice(2); lead.value = cards.value[0]!.seq; });
+      expect(container.querySelector('.xc-pending')).toBeNull();
+    });
+
+    it('gives way to the ledger when it arrives, and a new one pushes in', async () => {
+      const { container } = await mount();
+      expect(container.querySelector('.xc.enter')).toBeNull();
+      await arrive(1);
+      const [pending, fresh, before] = [...container.querySelector('.xs')!.children];
+      expect(pending!.getAttribute('aria-label')).toBe(`Waiting for ledger ${(top + 2).toLocaleString('en-US')}`);
+      expect(pending!.classList.contains('enter')).toBe(true);
+      expect(fresh!.getAttribute('data-seq')).toBe(String(top + 1));
+      expect(fresh!.classList.contains('enter')).toBe(true);
+      expect(before!.classList.contains('enter')).toBe(false);
+      // Still marked after an unrelated redraw, so the animation is not cut short.
+      await act(async () => { explorerError.value = 'x'; });
+      expect(container.querySelector(`.xc[data-seq="${top + 1}"]`)!.classList.contains('enter')).toBe(true);
+    });
+
+    it('does not animate arrivals while the user is stepped back or mid-swipe', async () => {
+      const r = await mount();
+      const strip = stripOf(r);
+      fireEvent.touchStart(strip);
+      strip.scrollLeft = 100;
+      fireEvent.scroll(strip);
+      await arrive(1);
+      expect(r.container.querySelector('.enter')).toBeNull();
+      await act(async () => { await new Promise((res) => setTimeout(res, 200)); });
+      fireEvent.keyDown(strip, { key: 'ArrowRight' });
+      await flush();
+      await arrive(1);
+      expect(r.container.querySelector('.enter')).toBeNull();
+    });
+
+    it('does not animate the first page', async () => {
+      const { container } = await mount();
+      expect(container.querySelector('.enter')).toBeNull();
+    });
+
+    it('takes the strip back to following when a swipe ends on it', async () => {
+      const r = await mount();
+      const strip = stripOf(r);
+      fireEvent.keyDown(strip, { key: 'ArrowRight' });
+      await flush();
+      expect(lead.value).toBe(top - 1);
+      fireEvent.touchStart(strip);
+      strip.scrollLeft = 30;
+      fireEvent.scroll(strip);
+      await act(async () => { await new Promise((res) => setTimeout(res, 200)); });
+      expect(lead.value).toBeNull();
+    });
   });
 });
